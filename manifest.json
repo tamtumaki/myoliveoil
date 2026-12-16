@@ -1,7 +1,7 @@
 {
   "name": "myOliveOil",
   "short_name": "myOliveOil",
-  "start_url": "/myoliveoil/",
+  "start_url": "/myoliveoil/index.html",
   "scope": "/myoliveoil/",
   "display": "standalone",
   "background_color": "#f8faf5",
