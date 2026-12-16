@@ -715,7 +715,7 @@
       <span>Λάδι</span>
     </button>
     <button onclick="switchTab('finance')" id="tabFinance" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-indigo-900 font-extrabold text-[10px] shadow-sm border border-indigo-200 transition-all">
-      <span class="material-symbols-outlined text-xl">bar_chart</span>
+      <span class="material-symbols-outlined text-bar_chart">bar_chart</span>
       <span>Ταμείο</span>
     </button>
   </nav>
@@ -984,7 +984,7 @@
       const totalExpenses = sT.reduce((s, t) => s + (parseFloat(t.cost) || 0), 0) + sP.reduce((s, p) => s + (parseFloat(p.cost) || 0), 0);
       const totalRevenue = sS.reduce((s, sl) => s + (parseFloat(sl.totalEur) || 0), 0);
       const netProfit = totalRevenue - totalExpenses;
-      const totalCleanOil = Math.max(0, sM.reduce((s, m) => sum + (parseFloat(m.oilKg) || 0), 0) - sM.reduce((s, m) => sum + (parseFloat(m.feeKg) || 0), 0));
+      const totalCleanOil = Math.max(0, sM.reduce((s, m) => s + (parseFloat(m.oilKg) || 0), 0) - sM.reduce((s, m) => s + (parseFloat(m.feeKg) || 0), 0));
       const costPerKg = totalCleanOil > 0 ? (totalExpenses / totalCleanOil) : 0;
       const profitPerKg = totalCleanOil > 0 ? (netProfit / totalCleanOil) : 0;
 
@@ -1071,7 +1071,94 @@
       fields.forEach(f => { const opt = document.createElement('option'); opt.value = f.name; opt.textContent = f.name; select.appendChild(opt); });
     }
 
-    // ΔΙΟΡΘΩΣΗ: Σύνδεση του FAB (+) ανάλογα με την ενεργή καρτέλα
+    // --- ΔΙΟΡΘΩΣΗ: ΠΛΗΡΗΣ ΟΡΙΣΜΟΣ renderFields ---
+    function renderFields() {
+      const c = document.getElementById('fieldsList');
+      const totF = fields.length, totS = fields.reduce((s, f) => s + (parseFloat(f.stremmata) || 0), 0), totT = fields.reduce((s, f) => s + (parseInt(f.trees) || 0), 0);
+      document.getElementById('totalFieldsCount').textContent = totF;
+      document.getElementById('totalStremmataCount').textContent = totS.toFixed(1).replace('.', ',');
+      document.getElementById('totalTreesCount').textContent = totT;
+      if (fields.length === 0) {
+        c.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border"><p class="text-xs font-bold text-gray-700">Δεν υπάρχουν χωράφια</p></div>`;
+        return;
+      }
+      c.innerHTML = fields.map((f, i) => `
+        <div class="bg-white p-3 rounded-2xl shadow-xs border border-gray-200 flex justify-between items-center text-xs">
+          <div>
+            <div class="font-bold text-gray-900 text-sm flex items-center gap-1.5">
+              <span>${f.name}</span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded-md font-bold ${f.isIrrigated ? 'bg-blue-50 text-blue-800 border border-blue-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">${f.isIrrigated ? '💧 Αρδευόμενο' : '🏜️ Ξηρικό'}</span>
+            </div>
+            <div class="text-gray-500 font-medium mt-1">🌾 ${f.stremmata} στρέμ. • 🌳 ${f.trees} δέντρα ${f.lat ? '• 📍 GPS' : ''}</div>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="editField(${i})" class="text-gray-400 hover:text-green-700 p-1"><span class="material-symbols-outlined text-base">edit</span></button>
+            <button onclick="deleteField(${i})" class="text-gray-300 hover:text-red-600 p-1"><span class="material-symbols-outlined text-base">delete</span></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openAddFieldModal() {
+      editingFieldIndex = -1;
+      document.getElementById('modalFieldTitle').firstElementChild.textContent = 'Προσθήκη Χωραφιού';
+      document.getElementById('inputFieldName').value = '';
+      document.getElementById('inputFieldStremmata').value = '';
+      document.getElementById('inputFieldTrees').value = '';
+      document.getElementById('inputFieldLat').value = '';
+      document.getElementById('inputFieldLng').value = '';
+      setIrrigation(true);
+      document.getElementById('addFieldModal').classList.remove('hidden');
+      setTimeout(() => {
+        initPickerMap();
+        if (pickerMarker) { pickerMap.removeLayer(pickerMarker); pickerMarker = null; }
+      }, 200);
+    }
+
+    function editField(i) {
+      editingFieldIndex = i; const f = fields[i];
+      document.getElementById('modalFieldTitle').firstElementChild.textContent = 'Επεξεργασία Χωραφιού';
+      document.getElementById('inputFieldName').value = f.name;
+      document.getElementById('inputFieldStremmata').value = f.stremmata;
+      document.getElementById('inputFieldTrees').value = f.trees;
+      document.getElementById('inputFieldLat').value = f.lat || '';
+      document.getElementById('inputFieldLng').value = f.lng || '';
+      setIrrigation(f.isIrrigated !== false);
+      document.getElementById('addFieldModal').classList.remove('hidden');
+      setTimeout(() => {
+        initPickerMap();
+        if (f.lat && f.lng) setPickerLocation(f.lat, f.lng);
+        else if (pickerMarker) { pickerMap.removeLayer(pickerMarker); pickerMarker = null; }
+      }, 200);
+    }
+
+    document.getElementById('cancelAddFieldBtn').addEventListener('click', () => document.getElementById('addFieldModal').classList.add('hidden'));
+    document.getElementById('cancelAddFieldIcon').addEventListener('click', () => document.getElementById('addFieldModal').classList.add('hidden'));
+    
+    document.getElementById('saveFieldBtn').addEventListener('click', () => {
+      const name = document.getElementById('inputFieldName').value.trim();
+      const stremmata = parseFloat(document.getElementById('inputFieldStremmata').value) || 0;
+      const trees = parseInt(document.getElementById('inputFieldTrees').value) || 0;
+      const lat = parseFloat(document.getElementById('inputFieldLat').value) || 38.0;
+      const lng = parseFloat(document.getElementById('inputFieldLng').value) || 23.7;
+      if (!name) { alert('Εισάγετε όνομα.'); return; }
+      const data = { name, stremmata, trees, isIrrigated: currentIrrigationChoice, lat, lng };
+      if (editingFieldIndex === -1) fields.push(data);
+      else fields[editingFieldIndex] = data;
+      saveFields();
+      if (mainMap) updateMainMapMarkers();
+      document.getElementById('addFieldModal').classList.add('hidden');
+    });
+
+    function deleteField(i) {
+      if (confirm('Διαγραφή χωραφιού?')) {
+        fields.splice(i, 1);
+        saveFields();
+        if (mainMap) updateMainMapMarkers();
+      }
+    }
+
+    // --- ΔΙΟΡΘΩΣΗ: Σύνδεση του FAB (+) ανάλογα με την ενεργή καρτέλα ---
     function handleFabClick() {
       if (currentMainTab === 'fields') {
         openAddFieldModal();
