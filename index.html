@@ -631,120 +631,6 @@
     </div>
   </div>
 
-  <!-- MODAL ΠΡΟΣΘΗΚΗΣ / ΕΠΕΞΕΡΓΑΣΙΑΣ ΧΩΡΑΦΙΟΥ (ΔΙΟΡΘΩΜΕΝΟ) -->
-  <div id="addFieldModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-4 shadow-2xl relative max-h-[94vh] overflow-y-auto">
-      <h3 id="modalFieldTitle" class="font-bold text-base text-gray-900 mb-3 flex items-center justify-between">
-        <span>Προσθήκη Χωραφιού</span>
-        <button id="cancelAddFieldIcon" class="text-gray-400 hover:text-gray-600 text-lg">✕</button>
-      </h3>
-      
-      <div class="space-y-2.5 text-xs">
-        <div>
-          <label class="block font-bold text-gray-700 mb-1">Όνομα / Τοποθεσία</label>
-          <input id="inputFieldName" type="text" placeholder="π.χ. Λαγκάδα, Άγιος Γεώργιος" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-semibold focus:border-green-700 focus:outline-none">
-        </div>
-        
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block font-bold text-gray-700 mb-1">Στρέμματα</label>
-            <input id="inputFieldStremmata" type="number" step="0.1" placeholder="π.χ. 4.5" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-semibold focus:border-green-700 focus:outline-none">
-          </div>
-          <div>
-            <label class="block font-bold text-gray-700 mb-1">Αριθμός Δέντρων</label>
-            <input id="inputFieldTrees" type="number" placeholder="π.χ. 75" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-semibold focus:border-green-700 focus:outline-none">
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-bold text-gray-700 mb-1">Τύπος Καλλιέργειας</label>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btnIrrigated" onclick="setIrrigation(true)" class="py-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 font-bold flex items-center justify-center gap-1 transition">
-              <span>💧 Αρδευόμενο</span>
-            </button>
-            <button type="button" id="btnDry" onclick="setIrrigation(false)" class="py-2 rounded-xl border border-gray-300 text-gray-700 font-semibold flex items-center justify-center gap-1 transition">
-              <span>🏜️ Ξηρικό</span>
-            </button>
-          </div>
-        </div>
-
-        <div>
-          <div class="flex justify-between items-center mb-1">
-            <label class="font-bold text-gray-700">Θέση στον Χάρτη</label>
-            <button type="button" onclick="getCurrentLocation()" class="text-green-800 font-bold flex items-center gap-0.5 hover:underline">
-              <span>📍 Χρήση GPS</span>
-            </button>
-          </div>
-          <div id="pickerMap" class="w-full h-36 rounded-xl border border-gray-300 z-0"></div>
-          <input id="inputFieldLat" type="hidden">
-          <input id="inputFieldLng" type="hidden">
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2 mt-4">
-        <button id="cancelAddFieldBtn" class="py-2 rounded-xl border border-gray-300 text-gray-700 font-bold text-xs active:scale-95 transition">
-          Ακύρωση
-        </button>
-        <button id="saveFieldBtn" class="py-2 rounded-xl bg-[#2d5a27] text-white font-bold text-xs shadow-sm active:scale-95 transition">
-          Αποθήκευση
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div id="alertsModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative max-h-[85vh] overflow-y-auto">
-      <div class="flex justify-between items-center mb-3">
-        <h3 class="font-bold text-base text-gray-900 flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-amber-500">warning</span>
-          <span>Ειδοποιήσεις Αγρού & Καιρού</span>
-        </h3>
-        <button id="closeAlertsBtn" class="text-gray-400 hover:text-gray-600">✕</button>
-      </div>
-
-      <div class="p-3 bg-green-50 border border-green-200 rounded-2xl mb-3 space-y-2 text-xs">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-green-800 text-base">notifications_active</span>
-            <span class="font-bold text-green-900">Push Notifications</span>
-          </div>
-          <span id="pushStatusText" class="text-gray-500 font-semibold">Ανενεργό</span>
-        </div>
-        <p class="text-gray-700 leading-tight">Λάβετε άμεση ειδοποίηση σε περιπτώσεις παγετού ή θυελλωδών ανέμων.</p>
-        <div class="flex gap-2 pt-1">
-          <button id="enablePushBtn" onclick="requestPushPermission()" class="flex-1 bg-[#2d5a27] text-white py-1.5 rounded-xl font-bold active:scale-95 transition">Ενεργοποίηση</button>
-          <button onclick="testPushNotification()" class="bg-white border border-gray-300 text-gray-800 py-1.5 px-2.5 rounded-xl font-semibold active:scale-95 transition">Δοκιμή</button>
-        </div>
-      </div>
-      
-      <div id="alertsListContent" class="space-y-2 text-xs"></div>
-    </div>
-  </div>
-
-  <div id="calculatorModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative text-xs">
-      <h3 class="font-bold text-base text-gray-900 mb-3">Υπολογιστής Ελαιολάδου</h3>
-      <div class="space-y-2.5">
-        <div>
-          <label class="block font-bold text-gray-700 mb-1">Κιλά (kg)</label>
-          <input id="calcKg" type="number" value="100" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-        </div>
-        <div>
-          <label class="block font-bold text-gray-700 mb-1">Τιμή (€/kg)</label>
-          <input id="calcPrice" type="number" step="0.1" value="6.00" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-sm text-gray-900 focus:border-green-700 focus:outline-none">
-        </div>
-      </div>
-
-      <div class="my-3 bg-gray-50 p-3 rounded-2xl space-y-1 text-gray-900 border border-gray-200">
-        <div class="flex items-center gap-2 font-bold"><span class="text-green-700">•</span><span id="litresResult">109,2 λίτρα</span></div>
-        <div class="flex items-center gap-2 font-bold"><span class="text-green-700">•</span><span id="cansResult">5,9 τενεκέδες των 17 kg</span></div>
-        <div class="flex items-center gap-2 pt-1 border-t border-gray-200 font-black text-green-800 text-sm"><span class="text-green-700">•</span><span id="totalValueResult">Σύνολο: 600,00 €</span></div>
-      </div>
-
-      <button id="closeCalculatorBtn" class="w-full bg-[#2d5a27] text-white py-2 rounded-xl font-bold active:scale-95 transition">Κλείσιμο</button>
-    </div>
-  </div>
-
   <!-- ================= 6-ITEM BOTTOM NAVIGATION BAR ================= -->
   <nav class="bg-white border-t border-gray-200 fixed bottom-0 left-0 right-0 max-w-md mx-auto flex justify-around items-center py-1.5 px-1 z-20 shadow-lg">
     <button onclick="switchTab('home')" id="tabHome" class="tab-btn flex-1 flex flex-col items-center text-[#2d5a27] font-extrabold text-[10px]">
@@ -773,7 +659,7 @@
     </button>
   </nav>
 
-  <!-- ================= JAVASCRIPT (ΔΙΟΡΘΩΜΕΝΟ FAB & MODALS) ================= -->
+  <!-- ================= JAVASCRIPT ================= -->
   <script>
     let currentSeason = localStorage.getItem('myOliveOil_currentSeason') || '2026-2027';
     const availableSeasons = ['2021-2022', '2022-2023', '2023-2024', '2024-2025', '2025-2026', '2026-2027', '2027-2028', '2028-2029'];
@@ -1124,11 +1010,17 @@
       fields.forEach(f => { const opt = document.createElement('option'); opt.value = f.name; opt.textContent = f.name; select.appendChild(opt); });
     }
 
+    // ΔΙΟΡΘΩΣΗ: Σύνδεση του FAB (+) ανάλογα με την ενεργή καρτέλα
     function handleFabClick() {
-      if (currentMainTab === 'fields') document.getElementById('fabAddField').click();
-      else if (currentMainTab === 'tasks') openAddTaskModal();
-      else if (currentMainTab === 'expenses') openAddPurchaseModal();
-      else if (currentMainTab === 'oil') { if (currentOilSubTab === 'milling') openAddMillingModal(); else openAddSaleModal(); }
+      if (currentMainTab === 'fields') {
+        openAddFieldModal();
+      } else if (currentMainTab === 'tasks') {
+        openAddTaskModal();
+      } else if (currentMainTab === 'expenses') {
+        openAddPurchaseModal();
+      } else if (currentMainTab === 'oil') {
+        if (currentOilSubTab === 'milling') openAddMillingModal(); else openAddSaleModal();
+      }
     }
 
     function formatDate(dateStr) {
@@ -1143,7 +1035,7 @@
       document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.remove('text-[#2d5a27]', 'font-extrabold'); btn.classList.add('text-gray-500', 'font-semibold'); });
       if (tabName === 'home') { document.getElementById('screenHome').classList.remove('hidden'); document.getElementById('tabHome').classList.add('text-[#2d5a27]', 'font-extrabold'); }
       else if (tabName === 'fields') { document.getElementById('screenFields').classList.remove('hidden'); document.getElementById('tabFields').classList.add('text-[#2d5a27]', 'font-extrabold'); document.getElementById('fabBtn').classList.remove('hidden'); renderFields(); }
-      else if (tabName === 'tasks') { document.getElementById('screenTasks').classList.remove('hidden'); document.getElementById('tabTasks').classList.add('text-[#214e1f]', 'font-extrabold'); document.getElementById('fabBtn').classList.remove('hidden'); renderTasks(); }
+      else if (tabName === 'tasks') { document.getElementById('screenTasks').classList.remove('hidden'); document.getElementById('tabTasks').classList.add('text-[#2d5a27]', 'font-extrabold'); document.getElementById('fabBtn').classList.remove('hidden'); renderTasks(); }
       else if (tabName === 'expenses') { document.getElementById('screenExpenses').classList.remove('hidden'); document.getElementById('tabExpenses').classList.add('text-[#2d5a27]', 'font-extrabold'); document.getElementById('fabBtn').classList.remove('hidden'); renderPurchases(); }
       else if (tabName === 'oil') { document.getElementById('screenOil').classList.remove('hidden'); document.getElementById('tabOil').classList.add('text-[#2d5a27]', 'font-extrabold'); document.getElementById('fabBtn').classList.remove('hidden'); renderMilling(); renderSales(); }
       else if (tabName === 'finance') { document.getElementById('screenFinance').classList.remove('hidden'); document.getElementById('tabFinance').classList.add('text-[#2d5a27]', 'font-extrabold'); renderSeasonsTable(); }
@@ -1222,134 +1114,6 @@
       if (isIrr) { bI.className = "py-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-900 font-bold flex items-center justify-center gap-1 transition"; bD.className = "py-2 rounded-xl border border-gray-300 text-gray-700 font-semibold flex items-center justify-center gap-1 transition"; }
       else { bD.className = "py-2 rounded-xl border-2 border-amber-600 bg-amber-50 text-amber-900 font-bold flex items-center justify-center gap-1 transition"; bI.className = "py-2 rounded-xl border border-gray-300 text-gray-700 font-semibold flex items-center justify-center gap-1 transition"; }
     }
-
-    function renderFields() {
-      const c = document.getElementById('fieldsList');
-      const totF = fields.length, totS = fields.reduce((s, f) => s + (parseFloat(f.stremmata) || 0), 0), totT = fields.reduce((s, f) => s + (parseInt(f.trees) || 0), 0);
-      document.getElementById('totalFieldsCount').textContent = totF;
-      document.getElementById('totalStremmataCount').textContent = totS.toFixed(1).replace('.', ',');
-      document.getElementById('totalTreesCount').textContent = totT;
-      if (fields.length === 0) { c.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border"><p class="text-xs font-bold text-gray-700">Δεν υπάρχουν χωράφια</p></div>`; return; }
-      c.innerHTML = fields.map((f, i) => `<div class="bg-white p-3 rounded-2xl shadow-xs border border-gray-200 flex justify-between items-center text-xs"><div><div class="font-bold text-gray-900 text-sm flex items-center gap-1.5"><span>${f.name}</span><span class="text-[9px] px-1.5 py-0.5 rounded-md font-bold ${f.isIrrigated ? 'bg-blue-50 text-blue-800 border border-blue-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">${f.isIrrigated ? '💧 Αρδευόμενο' : '🏜️ Ξηρικό'}</span></div><div class="text-gray-500 font-medium mt-1">🌾 ${f.stremmata} στρέμ. • 🌳 ${f.trees} δέντρα ${f.lat ? '• 📍 GPS' : ''}</div></div><div class="flex items-center gap-1"><button onclick="editField(${i})" class="text-gray-400 hover:text-green-700 p-1"><span class="material-symbols-outlined text-base">edit</span></button><button onclick="deleteField(${i})" class="text-gray-300 hover:text-red-600 p-1"><span class="material-symbols-outlined text-base">delete</span></button></div></div>`).join('');
-    }
-
-    function editField(i) {
-      editingFieldIndex = i; const f = fields[i];
-      document.getElementById('modalFieldTitle').firstElementChild.textContent = 'Επεξεργασία Χωραφιού';
-      document.getElementById('inputFieldName').value = f.name; document.getElementById('inputFieldStremmata').value = f.stremmata;
-      document.getElementById('inputFieldTrees').value = f.trees; document.getElementById('inputFieldLat').value = f.lat || '';
-      document.getElementById('inputFieldLng').value = f.lng || ''; setIrrigation(f.isIrrigated !== false);
-      document.getElementById('addFieldModal').classList.remove('hidden');
-      setTimeout(() => { initPickerMap(); if (f.lat && f.lng) setPickerLocation(f.lat, f.lng); else if (pickerMarker) { pickerMap.removeLayer(pickerMarker); pickerMarker = null; } }, 200);
-    }
-    document.getElementById('cancelAddFieldBtn').addEventListener('click', () => document.getElementById('addFieldModal').classList.add('hidden'));
-    document.getElementById('cancelAddFieldIcon').addEventListener('click', () => document.getElementById('addFieldModal').classList.add('hidden'));
-    document.getElementById('saveFieldBtn').addEventListener('click', () => {
-      const name = document.getElementById('inputFieldName').value.trim();
-      const stremmata = parseFloat(document.getElementById('inputFieldStremmata').value) || 0;
-      const trees = parseInt(document.getElementById('inputFieldTrees').value) || 0;
-      const lat = parseFloat(document.getElementById('inputFieldLat').value) || 38.0, lng = parseFloat(document.getElementById('inputFieldLng').value) || 23.7;
-      if (!name) { alert('Εισάγετε όνομα.'); return; }
-      const data = { name, stremmata, trees, isIrrigated: currentIrrigationChoice, lat, lng };
-      if (editingFieldIndex === -1) fields.push(data); else fields[editingFieldIndex] = data;
-      saveFields(); if (mainMap) updateMainMapMarkers(); document.getElementById('addFieldModal').classList.add('hidden');
-    });
-    function deleteField(i) { if (confirm('Διαγραφή χωραφιού?')) { fields.splice(i, 1); saveFields(); if (mainMap) updateMainMapMarkers(); } }
-
-    async function fetchWeather(lat, lng, name) {
-      const row = document.getElementById('weatherForecastRow'), advText = document.getElementById('weatherAdviceText'), advIcon = document.getElementById('weatherAdviceIcon'), load = document.getElementById('weatherLoading');
-      load.textContent = '• Ανανέωση...';
-      try {
-        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum,windspeed_10m_max&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,weathercode,windspeed_10m&timezone=auto`);
-        const data = await res.json(); currentWeatherData = data; load.textContent = '';
-        const daily = data.daily, dGr = ['Κυρ', 'Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σαβ'];
-        let html = '';
-        for (let i = 0; i < 7; i++) {
-          const d = new Date(daily.time[i]), dN = i === 0 ? 'Σήμερα' : dGr[d.getDay()];
-          html += `<div onclick="openWeatherDetailModal(${i})" class="flex-shrink-0 min-w-[52px] text-center hover:bg-gray-100 p-1 rounded-xl transition cursor-pointer border border-transparent"><div class="font-bold text-[10px] text-gray-700">${dN}</div><div class="text-lg my-0.5">${getWeatherEmoji(daily.weathercode[i])}</div><div class="font-black text-gray-900 text-xs">${Math.round(daily.temperature_2m_max[i])}°</div><div class="text-gray-500 text-[10px] font-semibold">${Math.round(daily.temperature_2m_min[i])}°</div><div class="text-[9px] text-blue-700 font-bold mt-0.5">${(daily.precipitation_sum[i]||0).toFixed(1).replace('.','\,')}χιλ.</div></div>`;
-        }
-        row.innerHTML = html; enableDragScroll('weatherForecastRow');
-        const tMin = daily.temperature_2m_min[0], tRain = daily.precipitation_sum[0], tWind = daily.windspeed_10m_max[0];
-        let adv = "<strong>Ήπιες καιρικές συνθήκες.</strong> Ιδανική μέρα για εργασίες στον ελαιώνα.", ico = "🌤️";
-        if (tMin <= 2) { adv = `<strong>⚠️ Προσοχή Παγετού:</strong> ${tMin}°C. Κίνδυνος για νεαρά δέντρα.`; ico = "❄️"; sendPush("❄️ Παγετός", `${name}: ${tMin}°C`); }
-        else if (tRain >= 5) { adv = `<strong>🌧️ Αναμένεται Βροχή (${tRain}mm):</strong> Αποφύγετε ψεκασμούς.`; ico = "🌧️"; }
-        else if (tWind >= 35) { adv = `<strong>💨 Θυελλώδεις Άνεμοι (${tWind} km/h):</strong> Δυσκολία στο ράβδισμα.`; ico = "💨"; }
-        advText.innerHTML = adv; advIcon.textContent = ico;
-      } catch (e) { load.textContent = ' (Offline)'; row.innerHTML = `<div class="text-xs text-gray-500 w-full py-2 text-center">Χωρίς σύνδεση internet.</div>`; }
-    }
-
-    function openWeatherDetailModal(dIdx) {
-      if (!currentWeatherData) return;
-      const daily = currentWeatherData.daily, hourly = currentWeatherData.hourly, dGr = ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'];
-      const d = new Date(daily.time[dIdx]);
-      document.getElementById('detailDayTitle').textContent = `${dIdx === 0 ? 'Σήμερα' : dGr[d.getDay()]} (${d.getDate()}/${d.getMonth()+1})`;
-      document.getElementById('detailFieldName').textContent = `📍 ${fields[document.getElementById('weatherFieldSelect').value]?.name || 'Ελαιώνας'}`;
-      document.getElementById('detailIcon').textContent = getWeatherEmoji(daily.weathercode[dIdx]);
-      document.getElementById('detailTempRange').textContent = `${Math.round(daily.temperature_2m_max[dIdx])}°C / ${Math.round(daily.temperature_2m_min[dIdx])}°C`;
-      document.getElementById('detailConditionText').textContent = getWeatherDesc(daily.weathercode[dIdx]);
-      document.getElementById('detailRainVal').textContent = `${(daily.precipitation_sum[dIdx]||0).toFixed(1).replace('.','\,')} mm`;
-      document.getElementById('detailWindVal').textContent = `${Math.round(daily.windspeed_10m_max[dIdx]||0)} km/h`;
-      
-      const tStr = daily.time[dIdx], hIdxs = [];
-      for (let h = 0; h < hourly.time.length; h++) if (hourly.time[h].startsWith(tStr)) hIdxs.push(h);
-      let tH = 0; hIdxs.forEach(i => tH += hourly.relative_humidity_2m[i]||0);
-      document.getElementById('detailHumidityVal').textContent = `${hIdxs.length ? Math.round(tH/hIdxs.length) : 65}%`;
-
-      const safe = document.getElementById('detailAgroSafety'); let sH = '';
-      const w = Math.round(daily.windspeed_10m_max[dIdx]||0), r = daily.precipitation_sum[dIdx]||0;
-      if (r > 2) sH += '<div class="text-red-700 bg-red-50 p-2 rounded-lg border border-red-200">❌ Ακατάλληλη μέρα για ψεκασμό (βροχή).</div>';
-      else if (w > 25) sH += '<div class="text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200">⚠️ Μέτριες συνθήκες (Άνεμος > 25km/h).</div>';
-      else sH += '<div class="text-green-800 bg-green-50 p-2 rounded-lg border border-green-200">✅ Ιδανικές συνθήκες για εργασίες.</div>';
-      safe.innerHTML = sH;
-
-      const hRow = document.getElementById('detailHourlyRow'); let hHtml = '';
-      hIdxs.forEach(h => {
-        const dt = new Date(hourly.time[h]);
-        hHtml += `<div class="flex-shrink-0 bg-white border border-gray-200 p-2 rounded-xl text-center min-w-[56px] shadow-xs"><div class="text-[9px] font-bold text-gray-500">${String(dt.getHours()).padStart(2,'0')}:00</div><div class="text-base my-0.5">${getWeatherEmoji(hourly.weathercode[h])}</div><div class="font-black text-xs text-gray-900">${Math.round(hourly.temperature_2m[h])}°</div><div class="text-[9px] text-blue-700 font-bold mt-0.5">💧${hourly.precipitation_probability?.[h]||0}%</div></div>`;
-      });
-      hRow.innerHTML = hHtml; document.getElementById('weatherDetailModal').classList.remove('hidden');
-      setTimeout(() => enableDragScroll('detailHourlyRow'), 100);
-    }
-    document.getElementById('closeWeatherDetailBtn').addEventListener('click', () => document.getElementById('weatherDetailModal').classList.add('hidden'));
-
-    function getWeatherEmoji(c) {
-      if (c === 0) return '☀️'; if ([1,2,3].includes(c)) return '⛅'; if ([45,48].includes(c)) return '🌫️';
-      if ([51,53,55,61,63,65,80,81,82].includes(c)) return '🌧️'; if ([71,73,75].includes(c)) return '❄️';
-      if ([95,96,99].includes(c)) return '⛈️'; return '☀️';
-    }
-    function getWeatherDesc(c) {
-      if (c === 0) return 'Ηλιοφάνεια'; if ([1,2,3].includes(c)) return 'Μερική συννεφιά';
-      if ([61,63,65,80,81,82].includes(c)) return 'Βροχόπτωση'; if ([95,96,99].includes(c)) return 'Καταιγίδα'; return 'Αίθριος';
-    }
-
-    function populateWeatherFieldSelect() {
-      const sel = document.getElementById('weatherFieldSelect'); sel.innerHTML = '';
-      fields.forEach((f, idx) => { const opt = document.createElement('option'); opt.value = idx; opt.textContent = f.name; sel.appendChild(opt); });
-      if (fields.length) { sel.value = 0; fetchWeather(fields[0].lat||38.0, fields[0].lng||23.7, fields[0].name); }
-    }
-    document.getElementById('weatherFieldSelect').addEventListener('change', e => { const f = fields[e.target.value]; if (f) fetchWeather(f.lat||38.0, f.lng||23.7, f.name); });
-
-    document.getElementById('openAlertsBtn').addEventListener('click', () => {
-      document.getElementById('alertsModal').classList.remove('hidden'); document.getElementById('alertBadge').classList.add('hidden');
-      updatePushStatusUI();
-      document.getElementById('alertsListContent').innerHTML = fields.map(f => `<div class="p-2.5 bg-gray-50 rounded-xl border border-gray-200"><div class="font-bold text-gray-900 text-xs">📍 ${f.name}</div><div class="text-gray-600 text-[11px] mt-0.5">Παρακολούθηση καιρού ενεργή.</div></div>`).join('');
-    });
-    document.getElementById('closeAlertsBtn').addEventListener('click', () => document.getElementById('alertsModal').classList.add('hidden'));
-
-    const mBtn = document.getElementById('menuBtn'), oMenu = document.getElementById('overflowMenu');
-    mBtn.addEventListener('click', e => { e.stopPropagation(); oMenu.classList.toggle('hidden'); });
-    document.addEventListener('click', () => oMenu.classList.add('hidden'));
-
-    const cModal = document.getElementById('calculatorModal');
-    document.getElementById('openCalculatorBtn').addEventListener('click', () => { oMenu.classList.add('hidden'); cModal.classList.remove('hidden'); calcOil(); });
-    document.getElementById('closeCalculatorBtn').addEventListener('click', () => cModal.classList.add('hidden'));
-    function calcOil() {
-      const kg = parseFloat(document.getElementById('calcKg').value)||0, pr = parseFloat(document.getElementById('calcPrice').value)||0;
-      document.getElementById('litresResult').textContent = `${(kg/0.916).toFixed(1).replace('.','\,')} λίτρα`;
-      document.getElementById('cansResult').textContent = `${(kg/17).toFixed(1).replace('.','\,')} τενεκέδες των 17 kg`;
-      document.getElementById('totalValueResult').textContent = `Σύνολο: ${(kg*pr).toFixed(2).replace('.','\,')} €`;
-    }
-    ['calcKg', 'calcPrice'].forEach(id => document.getElementById(id).addEventListener('input', calcOil));
 
     updateSeasonUI(); renderFields(); renderTasks(); renderPurchases(); renderMilling(); renderSales();
     updateProductionAndTank(); updateFinancialSummary(); renderSeasonsTable(); populateWeatherFieldSelect(); updatePushStatusUI(); enableDragScroll('weatherForecastRow');
