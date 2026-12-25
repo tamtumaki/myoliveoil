@@ -1,5 +1,13 @@
+const CACHE_NAME = 'myoliveoil-v2';
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request).then((res) => res || fetch(e.request).catch(() => caches.match('/myoliveoil/index.html')))
+    fetch(e.request)
+      .then((res) => {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
+        return res;
+      })
+      .catch(() => caches.match(e.request).then((r) => r || caches.match('/myoliveoil/index.html')))
   );
 });
