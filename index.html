@@ -7,7 +7,7 @@
   
   <link rel="manifest" href="manifest.json">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0" />
 
   <!-- OpenStreetMap Leaflet CSS & JS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -22,17 +22,17 @@
       background-color: var(--bg-light);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
-      color: #1f2937;
+      color: #111827;
     }
     .leaflet-popup-content-wrapper {
       border-radius: 16px;
       font-family: inherit;
     }
     .custom-scrollbar::-webkit-scrollbar {
-      height: 4px;
+      height: 5px;
     }
     .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: #94a3b8;
       border-radius: 10px;
     }
   </style>
@@ -43,171 +43,187 @@
   <header class="bg-[#2d5a27] text-white px-3 py-2 shadow-sm z-10 flex justify-between items-center">
     <div class="flex items-center gap-2">
       <span class="text-xl">🫒</span>
-      <h1 class="text-base font-bold tracking-wide">myOliveOil</h1>
+      <h1 class="text-lg font-extrabold tracking-wide">myOliveOil</h1>
     </div>
     
-    <div class="flex items-center gap-2">
-      <div onclick="openSeasonModal()" class="text-xs bg-black/20 px-2 py-1 rounded-lg cursor-pointer flex items-center gap-1 font-semibold text-gray-100">
-        <span><span id="currentSeasonLabel">2026-2027</span></span>
-        <span class="material-symbols-outlined text-sm">expand_more</span>
+    <div class="flex items-center gap-1.5">
+      <div onclick="openSeasonModal()" class="text-xs bg-black/25 px-2.5 py-1 rounded-lg cursor-pointer flex items-center gap-1 font-bold text-white">
+        <span id="currentSeasonLabel">2026-2027</span>
+        <span class="material-symbols-outlined text-base">expand_more</span>
       </div>
       <button id="openAlertsBtn" class="p-1 hover:bg-white/10 rounded-full relative">
-        <span class="material-symbols-outlined text-xl">notifications</span>
-        <span id="alertBadge" class="hidden absolute top-1 right-1 w-2 h-2 bg-amber-400 border border-[#2d5a27] rounded-full"></span>
+        <span class="material-symbols-outlined text-2xl">notifications</span>
+        <span id="alertBadge" class="hidden absolute top-1 right-1 w-2.5 h-2.5 bg-amber-400 border border-[#2d5a27] rounded-full"></span>
       </button>
       <button id="menuBtn" class="p-1 hover:bg-white/10 rounded-full">
-        <span class="material-symbols-outlined text-xl">more_vert</span>
+        <span class="material-symbols-outlined text-2xl">more_vert</span>
       </button>
     </div>
   </header>
 
   <!-- ================= OVERFLOW MENU (3-DOTS) ================= -->
-  <div id="overflowMenu" class="hidden absolute top-12 right-3 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 w-60 z-50 text-gray-800">
-    <button id="openCalculatorBtn" class="w-full px-4 py-2 text-left flex items-center gap-2.5 hover:bg-green-50 text-xs font-semibold">
-      <span class="material-symbols-outlined text-green-700 text-base">calculate</span>
+  <div id="overflowMenu" class="hidden absolute top-12 right-3 bg-white rounded-2xl shadow-xl border border-gray-200 py-2 w-64 z-50 text-gray-900">
+    <button id="openCalculatorBtn" class="w-full px-4 py-2.5 text-left flex items-center gap-2.5 hover:bg-green-50 text-sm font-bold">
+      <span class="material-symbols-outlined text-green-800 text-lg">calculate</span>
       Υπολογιστής Ελαιολάδου
     </button>
-    <button onclick="exportCurrentSeasonExcel()" class="w-full px-4 py-2 text-left flex items-center gap-2.5 hover:bg-green-50 text-xs font-semibold border-t border-gray-50">
-      <span class="material-symbols-outlined text-green-700 text-base">description</span>
+    <button onclick="exportCurrentSeasonExcel()" class="w-full px-4 py-2.5 text-left flex items-center gap-2.5 hover:bg-green-50 text-sm font-bold border-t border-gray-100">
+      <span class="material-symbols-outlined text-green-800 text-lg">description</span>
       Excel (<span class="seasonLabelShort">2026-2027</span>)
     </button>
-    <button onclick="exportAllYearsExcel()" class="w-full px-4 py-2 text-left flex items-center gap-2.5 hover:bg-green-50 text-xs font-semibold border-t border-gray-50">
-      <span class="material-symbols-outlined text-green-700 text-base">bar_chart</span>
+    <button onclick="exportAllYearsExcel()" class="w-full px-4 py-2.5 text-left flex items-center gap-2.5 hover:bg-green-50 text-sm font-bold border-t border-gray-100">
+      <span class="material-symbols-outlined text-green-800 text-lg">bar_chart</span>
       Excel Όλων των Χρονιών
     </button>
+    <button onclick="exportFullBackup()" class="w-full px-4 py-2.5 text-left flex items-center gap-2.5 hover:bg-blue-50 text-sm font-extrabold text-blue-900 border-t border-gray-200">
+      <span class="material-symbols-outlined text-blue-700 text-lg">cloud_download</span>
+      Backup Όλων (με Φωτό)
+    </button>
+    <button onclick="triggerRestoreBackup()" class="w-full px-4 py-2.5 text-left flex items-center gap-2.5 hover:bg-amber-50 text-sm font-extrabold text-amber-900 border-t border-gray-100">
+      <span class="material-symbols-outlined text-amber-700 text-lg">restore</span>
+      Επαναφορά Backup
+    </button>
   </div>
+  <input type="file" id="restoreBackupInput" accept=".json,application/json" class="hidden" onchange="handleRestoreBackupFile(event)">
 
   <!-- ================= MAIN CONTAINER ================= -->
-  <main class="flex-1 overflow-y-auto p-2.5 pb-20 space-y-2.5">
+  <main class="flex-1 overflow-y-auto p-2.5 pb-24 space-y-3">
     
     <!-- 1. ΟΘΟΝΗ: ΑΡΧΙΚΗ -->
-    <div id="screenHome" class="space-y-2.5">
+    <div id="screenHome" class="space-y-3">
       <!-- ΚΑΡΤΑ ΚΑΙΡΟΥ -->
-      <section class="bg-gray-50 rounded-2xl p-3 shadow-sm border border-gray-200/80">
+      <section class="bg-gray-50 rounded-2xl p-3 shadow-sm border border-gray-300/80">
         <div class="flex justify-between items-center mb-2">
-          <h2 class="font-bold text-gray-900 text-sm flex items-center gap-1">
+          <h2 class="font-extrabold text-gray-950 text-base flex items-center gap-1.5">
             <span>Καιρός</span>
-            <span id="weatherLoading" class="text-[10px] text-gray-400 font-normal"></span>
+            <span id="weatherLoading" class="text-xs text-gray-600 font-semibold"></span>
           </h2>
-          <select id="weatherFieldSelect" class="text-xs text-gray-800 bg-white border border-gray-300 rounded-xl px-2 py-1 outline-none font-semibold max-w-[170px] truncate shadow-xs">
+          <select id="weatherFieldSelect" class="text-sm text-gray-950 bg-white border border-gray-300 rounded-xl px-2.5 py-1 outline-none font-bold max-w-[180px] truncate shadow-xs">
             <option value="0">Κεντρικός Ελαιώνας</option>
           </select>
         </div>
 
-        <div id="weatherForecastRow" class="flex overflow-x-auto gap-2.5 py-1 border-b border-gray-200/60 custom-scrollbar cursor-grab active:cursor-grabbing">
-          <div class="text-gray-500 text-xs w-full py-2 text-center">Φόρτωση πρόγνωσης...</div>
+        <div id="weatherForecastRow" class="flex overflow-x-auto gap-3 py-1.5 border-b border-gray-300/60 custom-scrollbar cursor-grab active:cursor-grabbing">
+          <div class="text-gray-700 text-sm font-semibold w-full py-2 text-center">Φόρτωση πρόγνωσης...</div>
         </div>
 
-        <div class="text-[10px] text-gray-500 mt-1 text-center font-medium">
-          Σύρετε τις μέρες για τις 7 (πάτησε για ανάλυση 24h)
+        <div class="text-xs text-gray-700 mt-1.5 text-center font-bold">
+          Σύρετε για 7 μέρες (πατήστε για 24h)
         </div>
 
-        <div id="weatherAdviceBox" class="mt-2 p-2 bg-blue-50 border border-blue-200/80 rounded-xl flex items-center gap-2">
-          <span id="weatherAdviceIcon" class="text-lg">🌤️</span>
-          <p id="weatherAdviceText" class="text-xs text-gray-800 font-medium leading-tight">
+        <div id="weatherAdviceBox" class="mt-2 p-2.5 bg-blue-50 border border-blue-200 rounded-xl flex items-center gap-2.5">
+          <span id="weatherAdviceIcon" class="text-xl">🌤️</span>
+          <p id="weatherAdviceText" class="text-sm text-gray-900 font-bold leading-snug">
             <strong>Ανάλυση καιρού...</strong>
           </p>
         </div>
       </section>
 
-      <!-- ΚΟΥΜΠΙΑ ΑΜΕΣΗΣ ΔΡΑΣΗΣ -->
-      <div class="grid grid-cols-3 gap-2">
-        <button onclick="openAddTaskModal()" class="bg-[#2d5a27] hover:bg-[#23471f] text-white py-2 px-1 rounded-xl font-bold text-xs flex items-center justify-center gap-1 shadow-sm active:scale-95 transition">
+      <!-- ΚΟΥΜΠΙΑ ΑΜΕΣΗΣ ΔΡΑΣΗΣ (2x2 GRID) -->
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="openAddTaskModal()" class="bg-[#2d5a27] hover:bg-[#23471f] text-white py-2.5 px-2 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition">
           <span>+</span> Εργασία
         </button>
-        <button onclick="openAddPurchaseModal()" class="bg-[#b38600] hover:bg-[#997200] text-white py-2 px-1 rounded-xl font-bold text-xs flex items-center justify-center gap-1 shadow-sm active:scale-95 transition">
+        <button onclick="openAddPurchaseModal()" class="bg-[#b38600] hover:bg-[#997200] text-white py-2.5 px-2 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition">
           <span>+</span> Έξοδο
         </button>
-        <button onclick="openAddSaleModal()" class="bg-[#2d5a27] hover:bg-[#23471f] text-white py-2 px-1 rounded-xl font-bold text-xs flex items-center justify-center gap-1 shadow-sm active:scale-95 transition">
+        <button onclick="openAddSaleModal()" class="bg-[#1e6091] hover:bg-[#184e77] text-white py-2.5 px-2 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition">
           <span>+</span> Πώληση
+        </button>
+        <button onclick="openAddSubsidyModal()" class="bg-[#386641] hover:bg-[#2b4f32] text-white py-2.5 px-2 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition">
+          <span>+</span> Επιδότηση
         </button>
       </div>
 
       <!-- ΚΑΡΤΑ ΠΑΡΑΓΩΓΗΣ & ΔΕΞΑΜΕΝΗΣ -->
-      <section class="bg-gray-50 rounded-2xl p-3 shadow-sm border border-gray-200/80">
-        <h3 class="font-bold text-gray-900 text-xs">Παραγωγή & Δεξαμενή <span class="text-[11px] text-gray-500 font-normal">(<span class="seasonLabelShort">2026-2027</span>)</span></h3>
-        <div class="grid grid-cols-2 gap-2 mt-2">
-          <div class="bg-white p-2.5 rounded-xl border border-gray-200/60 shadow-xs">
-            <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Τελικό Λάδι</div>
-            <div id="homeCleanOil" class="text-sm font-black text-gray-900 mt-0.5">0,0 kg</div>
-            <div id="homeOilFeeDetails" class="text-[10px] text-gray-500">Λάδι: 0 - Δικ: 0</div>
+      <section class="bg-gray-50 rounded-2xl p-3.5 shadow-sm border border-gray-300/80">
+        <h3 class="font-extrabold text-gray-950 text-sm">Παραγωγή & Δεξαμενή <span class="text-xs text-gray-700 font-bold">(<span class="seasonLabelShort">2026-2027</span>)</span></h3>
+        <div class="grid grid-cols-2 gap-2.5 mt-2">
+          <div class="bg-white p-2.5 rounded-xl border border-gray-300/70 shadow-xs">
+            <div class="text-xs font-extrabold text-gray-700 uppercase tracking-tight">Τελικό Λάδι</div>
+            <div id="homeCleanOil" class="text-lg font-black text-gray-950 mt-0.5">0,0 kg</div>
+            <div id="homeOilFeeDetails" class="text-xs font-bold text-gray-700">Λάδι: 0 - Δικ: 0</div>
           </div>
-          <div class="bg-white p-2.5 rounded-xl border border-gray-200/60 shadow-xs">
-            <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Υπόλοιπο Δεξ.</div>
-            <div id="homeTankRemaining" class="text-sm font-black text-gray-900 mt-0.5">0,0 kg</div>
-            <div id="homeSoldDetails" class="text-[10px] text-gray-500">Πωλήθηκαν: 0,0 kg</div>
+          <div class="bg-white p-2.5 rounded-xl border border-gray-300/70 shadow-xs">
+            <div class="text-xs font-extrabold text-gray-700 uppercase tracking-tight">Υπόλοιπο Δεξ.</div>
+            <div id="homeTankRemaining" class="text-lg font-black text-gray-950 mt-0.5">0,0 kg</div>
+            <div id="homeSoldDetails" class="text-xs font-bold text-gray-700">Πωλήθηκαν: 0,0 kg</div>
           </div>
         </div>
 
-        <div class="mt-2.5">
-          <div class="flex justify-between text-[11px] font-bold text-gray-700 mb-1">
+        <div class="mt-3">
+          <div class="flex justify-between text-xs font-extrabold text-gray-900 mb-1">
             <span>Διατέθηκε: <span id="homePercentSold">0%</span></span>
-            <span class="text-amber-700">Αδιάθετο: <span id="homePercentUnsold">100%</span></span>
+            <span class="text-amber-800">Αδιάθετο: <span id="homePercentUnsold">100%</span></span>
           </div>
-          <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden flex">
+          <div class="w-full bg-gray-300 h-2.5 rounded-full overflow-hidden flex">
             <div id="homeProgressBar" class="bg-[#2d5a27] h-full transition-all duration-500" style="width: 0%;"></div>
           </div>
         </div>
-        <div class="mt-2 text-xs text-gray-800 font-semibold">
-          Ελαιόκαρπος: <span id="homeTotalOlives" class="font-black text-gray-900">0 kg</span>
+        <div class="mt-2.5 text-sm text-gray-900 font-bold">
+          Ελαιόκαρπος: <span id="homeTotalOlives" class="font-black text-gray-950">0 kg</span>
         </div>
       </section>
 
       <!-- ΚΑΡΤΑ ΟΙΚΟΝΟΜΙΚΟΥ ΑΠΟΛΟΓΙΣΜΟΥ -->
-      <section class="bg-gray-50 rounded-2xl p-3 shadow-sm border border-gray-200/80">
-        <h3 class="font-bold text-gray-900 text-xs">Οικονομικός Απολογισμός</h3>
-        <div class="grid grid-cols-2 gap-2 mt-2">
-          <div class="bg-white p-2.5 rounded-xl border border-gray-200/60 shadow-xs">
-            <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Έσοδα Πωλήσεων</div>
-            <div id="homeTotalRevenue" class="text-sm font-black text-green-700 mt-0.5">0,00 €</div>
+      <section class="bg-gray-50 rounded-2xl p-3.5 shadow-sm border border-gray-300/80">
+        <h3 class="font-extrabold text-gray-950 text-sm">Οικονομικός Απολογισμός</h3>
+        <div class="grid grid-cols-3 gap-2 mt-2">
+          <div class="bg-white p-2 rounded-xl border border-gray-300/70 shadow-xs">
+            <div class="text-[11px] font-extrabold text-gray-700 uppercase tracking-tight">Πωλήσεις</div>
+            <div id="homeTotalRevenue" class="text-base font-black text-green-800 mt-0.5">0,00 €</div>
           </div>
-          <div class="bg-white p-2.5 rounded-xl border border-gray-200/60 shadow-xs">
-            <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Συνολικά Έξοδα</div>
-            <div id="homeTotalExpenses" class="text-sm font-black text-red-600 mt-0.5">0,00 €</div>
+          <div class="bg-white p-2 rounded-xl border border-gray-300/70 shadow-xs">
+            <div class="text-[11px] font-extrabold text-gray-700 uppercase tracking-tight">Επιδότηση</div>
+            <div id="homeTotalSubsidies" class="text-base font-black text-emerald-700 mt-0.5">0,00 €</div>
+          </div>
+          <div class="bg-white p-2 rounded-xl border border-gray-300/70 shadow-xs">
+            <div class="text-[11px] font-extrabold text-gray-700 uppercase tracking-tight">Έξοδα</div>
+            <div id="homeTotalExpenses" class="text-base font-black text-red-700 mt-0.5">0,00 €</div>
           </div>
         </div>
-        <div class="border-t border-gray-200/60 mt-2.5 pt-2 flex justify-between items-center text-xs">
+        <div class="border-t border-gray-300/70 mt-2.5 pt-2 flex justify-between items-center text-sm">
           <div>
-            <div class="text-[10px] font-bold text-gray-500 uppercase">Καθαρό Κέρδος</div>
-            <div id="homeNetProfit" class="font-black text-gray-900 text-sm">0,00 €</div>
+            <div class="text-xs font-extrabold text-gray-700 uppercase">Καθαρό Κέρδος (Σύνολο)</div>
+            <div id="homeNetProfit" class="font-black text-gray-950 text-base">0,00 €</div>
           </div>
-          <div class="text-right text-[11px] font-semibold text-gray-600">
-            <div>Κόστος: <span id="homeCostPerKg" class="font-bold text-gray-900">0,00</span> €/kg</div>
-            <div>Κέρδος: <span id="homeProfitPerKg" class="font-bold text-gray-900">0,00</span> €/kg</div>
+          <div class="text-right text-xs font-bold text-gray-800">
+            <div>Κόστος: <span id="homeCostPerKg" class="font-black text-gray-950">0,00</span> €/kg</div>
+            <div>Κέρδος: <span id="homeProfitPerKg" class="font-black text-gray-950">0,00</span> €/kg</div>
           </div>
         </div>
       </section>
 
       <!-- ΚΟΥΜΠΙ ΠΙΝΑΚΑΣ & ΣΤΑΤΙΣΤΙΚΑ ΟΛΩΝ -->
-      <button onclick="switchTab('finance')" class="w-full bg-[#2d5a27] hover:bg-[#23471f] text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
-        <span class="material-symbols-outlined text-base">table_chart</span>
-        <span>Πίνακας & Στατιστικά Όλων των Ετών</span>
+      <button onclick="switchTab('finance')" class="w-full bg-[#2d5a27] hover:bg-[#23471f] text-white py-3 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm active:scale-95 transition">
+        <span class="material-symbols-outlined text-lg">table_chart</span>
+        <span>Πίνακας, Επιδοτήσεις & Στατιστικά</span>
       </button>
     </div>
 
     <!-- 2. ΟΘΟΝΗ: ΧΩΡΑΦΙΑ -->
     <div id="screenFields" class="hidden space-y-2.5">
-      <section class="bg-gray-50 rounded-2xl p-3 shadow-sm border border-gray-200/80 grid grid-cols-3 text-center divide-x divide-gray-200">
+      <section class="bg-gray-50 rounded-2xl p-3 shadow-sm border border-gray-300/80 grid grid-cols-3 text-center divide-x divide-gray-300">
         <div>
-          <div class="text-[11px] font-bold text-gray-500">Χωράφια</div>
-          <div id="totalFieldsCount" class="text-lg font-black text-gray-900 mt-0.5">0</div>
+          <div class="text-xs font-extrabold text-gray-700">Χωράφια</div>
+          <div id="totalFieldsCount" class="text-xl font-black text-gray-950 mt-0.5">0</div>
         </div>
         <div>
-          <div class="text-[11px] font-bold text-gray-500">Στρέμματα</div>
-          <div id="totalStremmataCount" class="text-lg font-black text-gray-900 mt-0.5">0,0</div>
+          <div class="text-xs font-extrabold text-gray-700">Στρέμματα</div>
+          <div id="totalStremmataCount" class="text-xl font-black text-gray-950 mt-0.5">0,0</div>
         </div>
         <div>
-          <div class="text-[11px] font-bold text-gray-500">Δέντρα</div>
-          <div id="totalTreesCount" class="text-lg font-black text-gray-900 mt-0.5">0</div>
+          <div class="text-xs font-extrabold text-gray-700">Δέντρα</div>
+          <div id="totalTreesCount" class="text-xl font-black text-gray-950 mt-0.5">0</div>
         </div>
       </section>
 
-      <div class="flex bg-gray-200 p-1 rounded-xl text-xs font-bold">
-        <button id="viewListBtn" onclick="toggleFieldView('list')" class="flex-1 py-1.5 rounded-lg bg-white text-gray-900 shadow-sm transition">
+      <div class="flex bg-gray-200 p-1 rounded-xl text-sm font-extrabold">
+        <button id="viewListBtn" onclick="toggleFieldView('list')" class="flex-1 py-2 rounded-lg bg-white text-gray-950 shadow-sm transition">
           📋 Λίστα Χωραφιών
         </button>
-        <button id="viewMapBtn" onclick="toggleFieldView('map')" class="flex-1 py-1.5 rounded-lg text-gray-600 transition">
-          🏔️ Χάρτης Αναγλύφου
+        <button id="viewMapBtn" onclick="toggleFieldView('map')" class="flex-1 py-2 rounded-lg text-gray-700 transition">
+          🏔️ Χάρτης
         </button>
       </div>
 
@@ -216,8 +232,8 @@
       </div>
 
       <div id="fieldsMapContainer" class="hidden space-y-2">
-        <div id="mainMap" class="w-full h-80 rounded-2xl border border-gray-200 shadow-sm z-0"></div>
-        <div class="text-[11px] text-gray-600 text-center bg-gray-50 p-2 rounded-xl border border-gray-200 font-semibold">
+        <div id="mainMap" class="w-full h-80 rounded-2xl border border-gray-300 shadow-sm z-0"></div>
+        <div class="text-xs text-gray-800 text-center bg-gray-50 p-2 rounded-xl border border-gray-300 font-bold">
           💡 Αλλάξτε μεταξύ <strong>Αναγλύφου</strong> και <strong>Δορυφόρου</strong> επάνω δεξιά στον χάρτη!
         </div>
       </div>
@@ -225,15 +241,15 @@
 
     <!-- 3. ΟΘΟΝΗ: ΕΡΓΑΣΙΕΣ -->
     <div id="screenTasks" class="hidden space-y-2.5">
-      <section class="bg-gray-50 rounded-2xl p-3 shadow-sm border border-gray-200/80 flex justify-between items-center">
+      <section class="bg-gray-50 rounded-2xl p-3 shadow-sm border border-gray-300/80 flex justify-between items-center">
         <div>
-          <h3 class="font-bold text-gray-900 text-xs flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-green-700 text-base">assignment</span>
+          <h3 class="font-extrabold text-gray-950 text-sm flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-green-800 text-lg">assignment</span>
             <span>Ημερολόγιο Εργασιών Αγρού</span>
           </h3>
-          <p class="text-[10px] text-gray-500 font-medium mt-0.5">Κλαδέματα, ψεκασμοί, λιπάνσεις, συγκομιδή</p>
+          <p class="text-xs text-gray-700 font-semibold mt-0.5">Κλαδέματα, ψεκασμοί, λιπάνσεις, συγκομιδή</p>
         </div>
-        <span class="text-[11px] bg-green-100 text-green-900 border border-green-300 font-bold px-2 py-0.5 rounded-full">
+        <span class="text-xs bg-green-100 text-green-950 border border-green-400 font-black px-2.5 py-0.5 rounded-full">
           <span id="tasksCountBadge">0</span>
         </span>
       </section>
@@ -242,12 +258,12 @@
 
     <!-- 4. ΟΘΟΝΗ: ΕΞΟΔΑ -->
     <div id="screenExpenses" class="hidden space-y-2.5">
-      <section class="bg-gray-50 rounded-2xl p-3.5 shadow-sm border border-gray-200/80 flex justify-between items-center">
+      <section class="bg-gray-50 rounded-2xl p-3.5 shadow-sm border border-gray-300/80 flex justify-between items-center">
         <div>
-          <div class="text-[11px] font-bold text-gray-500 uppercase">Συνολικά Έξοδα & Εφόδια</div>
-          <div id="expensesTabTotal" class="text-lg font-black text-red-600 mt-0.5">0,00 €</div>
+          <div class="text-xs font-extrabold text-gray-700 uppercase">Συνολικά Έξοδα & Εφόδια</div>
+          <div id="expensesTabTotal" class="text-xl font-black text-red-700 mt-0.5">0,00 €</div>
         </div>
-        <span class="text-[11px] bg-amber-100 text-amber-900 border border-amber-300 font-bold px-2 py-0.5 rounded-full">
+        <span class="text-xs bg-amber-100 text-amber-950 border border-amber-400 font-black px-2.5 py-0.5 rounded-full">
           <span id="purchasesCountBadge">0</span> αγορές
         </span>
       </section>
@@ -256,14 +272,18 @@
 
     <!-- 5. ΟΘΟΝΗ: ΛΑΔΙ -->
     <div id="screenOil" class="hidden space-y-2.5">
-      <div class="flex bg-gray-200 p-1 rounded-xl text-xs font-bold">
-        <button id="tabSubMilling" onclick="switchOilSubTab('milling')" class="flex-1 py-2 rounded-lg bg-white text-gray-900 shadow-sm flex items-center justify-center gap-1.5 transition">
+      <div class="grid grid-cols-3 bg-gray-200 p-1 rounded-xl text-xs font-extrabold gap-1">
+        <button id="tabSubMilling" onclick="switchOilSubTab('milling')" class="py-2 rounded-lg bg-white text-gray-950 shadow-sm flex items-center justify-center gap-1 transition">
           <span class="material-symbols-outlined text-base">factory</span>
-          <span>Ελαιοτριβείο (<span id="millingCountBadge">0</span>)</span>
+          <span>Ελαιοτρ. (<span id="millingCountBadge">0</span>)</span>
         </button>
-        <button id="tabSubSales" onclick="switchOilSubTab('sales')" class="flex-1 py-2 rounded-lg text-gray-600 flex items-center justify-center gap-1.5 transition">
+        <button id="tabSubSales" onclick="switchOilSubTab('sales')" class="py-2 rounded-lg text-gray-700 flex items-center justify-center gap-1 transition">
           <span class="material-symbols-outlined text-base">payments</span>
           <span>Πωλήσεις (<span id="salesCountBadge">0</span>)</span>
+        </button>
+        <button id="tabSubBuyers" onclick="switchOilSubTab('buyers')" class="py-2 rounded-lg text-gray-700 flex items-center justify-center gap-1 transition">
+          <span class="material-symbols-outlined text-base">groups</span>
+          <span>Πελάτες (<span id="buyersCountBadge">0</span>)</span>
         </button>
       </div>
 
@@ -274,143 +294,373 @@
       <div id="subViewSales" class="hidden space-y-2">
         <div id="salesList" class="space-y-2"></div>
       </div>
+
+      <div id="subViewBuyers" class="hidden space-y-2">
+        <div class="flex gap-1.5 text-xs font-extrabold">
+          <button onclick="setBuyerFilter('ALL')" id="filterBuyerAll" class="flex-1 py-1.5 rounded-xl bg-[#2d5a27] text-white shadow-xs">Όλοι</button>
+          <button onclick="setBuyerFilter('Έμπορος')" id="filterBuyerMerchant" class="flex-1 py-1.5 rounded-xl bg-gray-100 text-gray-800 border border-gray-300">🏢 Έμποροι</button>
+          <button onclick="setBuyerFilter('Ιδιώτης')" id="filterBuyerPrivate" class="flex-1 py-1.5 rounded-xl bg-gray-100 text-gray-800 border border-gray-300">👤 Ιδιώτες</button>
+        </div>
+        <div id="buyersList" class="space-y-2"></div>
+      </div>
     </div>
 
-    <!-- 6. ΟΘΟΝΗ: ΤΑΜΕΙΟ -->
-    <div id="screenFinance" class="hidden space-y-2.5">
-      <section class="bg-gray-50 rounded-2xl p-3.5 shadow-sm border border-gray-200/80">
+    <!-- 6. ΟΘΟΝΗ: ΤΑΜΕΙΟ & ΕΠΙΔΟΤΗΣΕΙΣ -->
+    <div id="screenFinance" class="hidden space-y-3">
+      <section class="bg-gray-50 rounded-2xl p-3.5 shadow-sm border border-gray-300/80">
         <div class="flex justify-between items-center mb-2.5">
           <div>
-            <h3 class="font-black text-sm text-gray-900">Συνολικά 2021+</h3>
-            <p class="text-[10px] text-gray-500 font-medium">Ιστορικός απολογισμός όλων των ετών</p>
+            <h3 class="font-black text-base text-gray-950">Συνολικά 2021+</h3>
+            <p class="text-xs text-gray-700 font-bold">Ιστορικός απολογισμός όλων των ετών</p>
           </div>
-          <button onclick="exportAllYearsExcel()" class="bg-[#2d5a27] hover:bg-[#23471f] text-white px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 shadow-xs active:scale-95 transition">
-            <span class="material-symbols-outlined text-sm">file_download</span>
+          <button onclick="exportAllYearsExcel()" class="bg-[#2d5a27] hover:bg-[#23471f] text-white px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1 shadow-xs active:scale-95 transition">
+            <span class="material-symbols-outlined text-base">file_download</span>
             <span>Excel</span>
           </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <div class="bg-white p-2.5 rounded-xl border border-gray-200/60 shadow-xs">
-            <div class="text-[10px] font-bold text-gray-500 uppercase">Τελικό Λάδι</div>
-            <div id="allYearsOil" class="text-sm font-black text-gray-900 mt-0.5">0,0 kg</div>
-            <div id="allYearsOilDetails" class="text-[10px] text-gray-500">Λάδι: 0 - Δικ: 0</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-white p-2.5 rounded-xl border border-gray-300/70 shadow-xs">
+            <div class="text-xs font-extrabold text-gray-700 uppercase">Τελικό Λάδι</div>
+            <div id="allYearsOil" class="text-base font-black text-gray-950 mt-0.5">0,0 kg</div>
+            <div id="allYearsOilDetails" class="text-xs font-bold text-gray-700">Λάδι: 0 - Δικ: 0</div>
           </div>
-          <div class="bg-white p-2.5 rounded-xl border border-gray-200/60 shadow-xs">
-            <div class="text-[10px] font-bold text-gray-500 uppercase">Μέση Απόδοση</div>
-            <div id="allYearsRendement" class="text-sm font-black text-gray-900 mt-0.5">0,00%</div>
-            <div id="allYearsOlivesDetails" class="text-[10px] text-gray-500">Καρπός: 0 kg</div>
+          <div class="bg-white p-2.5 rounded-xl border border-gray-300/70 shadow-xs">
+            <div class="text-xs font-extrabold text-gray-700 uppercase">Μέση Απόδοση</div>
+            <div id="allYearsRendement" class="text-base font-black text-gray-950 mt-0.5">0,00%</div>
+            <div id="allYearsOlivesDetails" class="text-xs font-bold text-gray-700">Καρπός: 0 kg</div>
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2 mt-2 text-center pt-2 border-t border-gray-200/60 text-xs">
+        <div class="grid grid-cols-4 gap-1.5 mt-2.5 text-center pt-2.5 border-t border-gray-300/70 text-xs">
           <div>
-            <div class="text-[10px] font-bold text-gray-500 uppercase">Έσοδα</div>
-            <div id="allYearsRevenue" class="font-black text-green-700">0,00 €</div>
+            <div class="text-[11px] font-extrabold text-gray-700 uppercase">Πωλήσεις</div>
+            <div id="allYearsRevenue" class="font-black text-green-800 text-sm">0€</div>
           </div>
           <div>
-            <div class="text-[10px] font-bold text-gray-500 uppercase">Έξοδα</div>
-            <div id="allYearsExpenses" class="font-black text-red-600">0,00 €</div>
+            <div class="text-[11px] font-extrabold text-gray-700 uppercase">Επιδότ.</div>
+            <div id="allYearsSubsidies" class="font-black text-emerald-700 text-sm">0€</div>
           </div>
           <div>
-            <div class="text-[10px] font-bold text-gray-500 uppercase">Κέρδος</div>
-            <div id="allYearsProfit" class="font-black text-gray-900">0,00 €</div>
+            <div class="text-[11px] font-extrabold text-gray-700 uppercase">Έξοδα</div>
+            <div id="allYearsExpenses" class="font-black text-red-700 text-sm">0€</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-extrabold text-gray-700 uppercase">Κέρδος</div>
+            <div id="allYearsProfit" class="font-black text-gray-950 text-sm">0€</div>
           </div>
         </div>
       </section>
 
-      <!-- Πίνακας Ελαιοκομικών Περιόδων -->
-      <section class="bg-gray-50 rounded-2xl p-3 shadow-sm border border-gray-200/80 space-y-2">
+      <!-- ΕΠΙΔΟΤΗΣΕΙΣ -->
+      <section class="bg-gray-50 rounded-2xl p-3 shadow-sm border border-gray-300/80 space-y-2">
         <div class="flex justify-between items-center">
-          <h4 class="font-bold text-xs text-gray-900">Πίνακας Ελαιοκομικών Περιόδων</h4>
-          <span class="text-[10px] text-gray-500 font-medium">Όλες οι χρονιές</span>
+          <div>
+            <h4 class="font-extrabold text-sm text-gray-950">🏛️ Επιδοτήσεις (<span class="seasonLabelShort">2026-2027</span>)</h4>
+            <p class="text-xs text-gray-700 font-semibold">Σύνολο: <span id="subsidiesSeasonTotal" class="font-black text-emerald-800">0,00 €</span></p>
+          </div>
+          <button onclick="openAddSubsidyModal()" class="bg-[#386641] hover:bg-[#2b4f32] text-white px-3 py-1.5 rounded-xl text-xs font-extrabold shadow-xs active:scale-95 transition">
+            + Επιδότηση
+          </button>
+        </div>
+        <div id="subsidiesList" class="space-y-2"></div>
+      </section>
+
+      <!-- Πίνακας Ελαιοκομικών Περιόδων -->
+      <section class="bg-gray-50 rounded-2xl p-3 shadow-sm border border-gray-300/80 space-y-2">
+        <div class="flex justify-between items-center">
+          <h4 class="font-extrabold text-sm text-gray-950">Πίνακας Ελαιοκομικών Περιόδων</h4>
+          <span class="text-xs text-gray-700 font-bold">Σύρετε ‹ ›</span>
         </div>
 
-        <div class="overflow-x-auto custom-scrollbar border border-gray-200/60 rounded-xl bg-white">
-          <table class="w-full text-[10px] border-collapse whitespace-nowrap">
+        <div class="overflow-x-auto custom-scrollbar border border-gray-300/80 rounded-xl bg-white">
+          <table class="w-full text-xs border-collapse whitespace-nowrap">
             <thead>
-              <tr class="bg-gray-100 text-gray-800 font-bold border-b border-gray-200 text-center">
-                <th class="py-2 px-1 text-left">Χρονιά</th>
-                <th class="py-2 px-1 text-right">Καρπός</th>
-                <th class="py-2 px-1 text-right">Λάδι</th>
-                <th class="py-2 px-1 text-right">Απόδ.</th>
-                <th class="py-2 px-1 text-right">Πώληση</th>
-                <th class="py-2 px-1 text-right">Έσοδα</th>
-                <th class="py-2 px-1 text-right">Έξοδα</th>
-                <th class="py-2 px-1.5 text-right">Κέρδος</th>
+              <tr class="bg-gray-200/70 text-gray-950 font-black border-b border-gray-300 text-center">
+                <th class="py-2 px-1.5 text-left">Χρονιά</th>
+                <th class="py-2 px-1.5 text-right">Καρπός</th>
+                <th class="py-2 px-1.5 text-right">Λάδι</th>
+                <th class="py-2 px-1.5 text-right">Απόδ.</th>
+                <th class="py-2 px-1.5 text-right">Πώληση</th>
+                <th class="py-2 px-1.5 text-right">Έσοδα</th>
+                <th class="py-2 px-1.5 text-right">Επιδότ.</th>
+                <th class="py-2 px-1.5 text-right">Έξοδα</th>
+                <th class="py-2 px-2 text-right">Κέρδος</th>
               </tr>
             </thead>
-            <tbody id="seasonsTableBody" class="divide-y divide-gray-100 font-medium text-gray-800"></tbody>
+            <tbody id="seasonsTableBody" class="divide-y divide-gray-200 font-bold text-gray-900"></tbody>
           </table>
         </div>
       </section>
     </div>
 
     <!-- FLOATING ACTION BUTTON (+) -->
-    <button id="fabBtn" onclick="handleFabClick()" class="hidden fixed bottom-20 right-5 w-12 h-12 bg-[#2d5a27] hover:bg-[#23471f] text-white rounded-full shadow-lg flex items-center justify-center active:scale-90 transition z-30">
-      <span class="material-symbols-outlined text-2xl">add</span>
+    <button id="fabBtn" onclick="handleFabClick()" class="hidden fixed bottom-20 right-5 w-14 h-14 bg-[#2d5a27] hover:bg-[#23471f] text-white rounded-full shadow-xl flex items-center justify-center active:scale-90 transition z-30">
+      <span class="material-symbols-outlined text-3xl">add</span>
     </button>
   </main>
 
   <!-- ================= POPUPS ================= -->
   <div id="seasonModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl relative text-center">
-      <h3 class="font-bold text-base text-gray-900 mb-3">Επιλογή Ελαιοκομικής Χρονιάς</h3>
-      <div id="seasonOptionsList" class="space-y-1.5 max-h-60 overflow-y-auto custom-scrollbar my-3"></div>
-      <button onclick="closeSeasonModal()" class="w-full mt-2 py-2 rounded-xl border border-gray-300 text-gray-700 font-bold text-xs active:scale-95 transition">
+      <h3 class="font-extrabold text-base text-gray-950 mb-3">Επιλογή Ελαιοκομικής Χρονιάς</h3>
+      <div id="seasonOptionsList" class="space-y-1.5 max-h-64 overflow-y-auto custom-scrollbar my-3"></div>
+      <button onclick="closeSeasonModal()" class="w-full mt-2 py-2.5 rounded-xl border border-gray-300 text-gray-800 font-extrabold text-sm active:scale-95 transition">
         Κλείσιμο
       </button>
     </div>
   </div>
 
-  <div id="addMillingModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+  <!-- MODAL ΠΡΟΒΟΛΗΣ ΦΩΤΟΓΡΑΦΙΑΣ / ΠΑΡΑΣΤΑΤΙΚΟΥ (FULL VIEW + DOWNLOAD) -->
+  <div id="photoViewerModal" class="hidden fixed inset-0 bg-black/85 z-[70] flex flex-col items-center justify-center p-3">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-4 shadow-2xl flex flex-col max-h-[92vh]">
+      <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+        <h3 id="photoViewerTitle" class="font-extrabold text-sm text-gray-950 truncate pr-2">Παραστατικό</h3>
+        <button onclick="closePhotoViewer()" class="text-gray-600 hover:text-gray-950 font-black text-xl px-1">✕</button>
+      </div>
+      <div class="flex-1 overflow-auto my-3 bg-gray-100 rounded-2xl p-1 flex items-center justify-center">
+        <img id="photoViewerImg" src="" alt="Παραστατικό" class="max-h-[65vh] w-auto object-contain rounded-xl shadow-xs">
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="downloadViewedPhoto()" class="py-2.5 rounded-xl bg-[#1e6091] text-white font-extrabold text-xs flex items-center justify-center gap-1 active:scale-95 transition">
+          <span class="material-symbols-outlined text-base">download</span>
+          <span>Λήψη Εικόνας</span>
+        </button>
+        <button onclick="closePhotoViewer()" class="py-2.5 rounded-xl border border-gray-300 text-gray-800 font-extrabold text-xs active:scale-95 transition">
+          Κλείσιμο
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ΠΕΛΑΤΗ -->
+  <div id="addBuyerModal" class="hidden fixed inset-0 bg-black/60 z-[60] flex items-center justify-center p-3">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-3">
-        <h3 id="modalMillingTitle" class="font-bold text-base text-gray-900 flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-green-700">factory</span>
-          <span>Καταγραφή Αλέσματος</span>
+        <h3 id="modalBuyerTitle" class="font-extrabold text-base text-gray-950 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-blue-800">person_add</span>
+          <span>Καταχώριση Πελάτη</span>
         </h3>
-        <button onclick="closeAddMillingModal()" class="text-gray-400 hover:text-gray-600 text-lg">✕</button>
+        <button onclick="closeAddBuyerModal()" class="text-gray-600 hover:text-gray-950 font-bold text-xl">✕</button>
       </div>
 
-      <div class="space-y-2.5 text-xs">
+      <div class="space-y-3 text-sm">
         <div>
-          <label class="block font-bold text-gray-700 mb-1">Όνομα Ελαιοτριβείου</label>
-          <input id="inputMillName" type="text" placeholder="π.χ. Ελαιοτριβείο Παπαδόπουλος" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-semibold focus:border-green-700 focus:outline-none">
+          <label class="block font-extrabold text-gray-800 mb-1">Κατηγορία</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnBuyerTypeMerchant" onclick="setBuyerFormType('Έμπορος')" class="py-2.5 rounded-xl border-2 border-indigo-700 bg-indigo-50 text-indigo-950 font-extrabold text-xs flex items-center justify-center gap-1 transition">
+              <span>🏢 Έμπορος</span>
+            </button>
+            <button type="button" id="btnBuyerTypePrivate" onclick="setBuyerFormType('Ιδιώτης')" class="py-2.5 rounded-xl border border-gray-300 text-gray-800 font-bold text-xs flex items-center justify-center gap-1 transition">
+              <span>👤 Ιδιώτης</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-extrabold text-gray-800 mb-1">Όνομα / Επωνυμία</label>
+          <input id="inputBuyerName" type="text" placeholder="π.χ. Ελαιουργική ΑΕ ή Γιώργος Κ." class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-blue-700 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block font-extrabold text-gray-800 mb-1">Τηλέφωνο (προαιρετικό)</label>
+          <input id="inputBuyerPhone" type="tel" placeholder="π.χ. 69..." class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-blue-700 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block font-extrabold text-gray-800 mb-1">Σημειώσεις</label>
+          <input id="inputBuyerNotes" type="text" placeholder="π.χ. Πληρωμή μετρητοίς, Τενεκέδες..." class="w-full border border-gray-300 rounded-xl px-3 py-2 font-semibold text-gray-950 focus:border-blue-700 focus:outline-none">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 mt-4">
+        <button onclick="closeAddBuyerModal()" class="py-2.5 rounded-xl border border-gray-300 text-gray-800 font-extrabold text-sm active:scale-95 transition">
+          Ακύρωση
+        </button>
+        <button onclick="saveBuyer()" class="py-2.5 rounded-xl bg-[#1e6091] text-white font-extrabold text-sm shadow-sm active:scale-95 transition">
+          Αποθήκευση
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ΠΩΛΗΣΗΣ -->
+  <div id="addSaleModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-3">
+        <h3 id="modalSaleTitle" class="font-extrabold text-base text-gray-950 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-green-800">payments</span>
+          <span>Καταγραφή Πώλησης Λαδιού</span>
+        </h3>
+        <button onclick="closeAddSaleModal()" class="text-gray-600 hover:text-gray-900 font-bold text-xl">✕</button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block font-extrabold text-gray-800 mb-1">Κατηγορία Αγοραστή</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnSaleTypeMerchant" onclick="setSaleBuyerCategory('Έμπορος')" class="py-2 rounded-xl border-2 border-indigo-700 bg-indigo-50 text-indigo-950 font-extrabold text-xs flex items-center justify-center gap-1 transition">
+              <span>🏢 Έμπορος</span>
+            </button>
+            <button type="button" id="btnSaleTypePrivate" onclick="setSaleBuyerCategory('Ιδιώτης')" class="py-2 rounded-xl border border-gray-300 text-gray-800 font-bold text-xs flex items-center justify-center gap-1 transition">
+              <span>👤 Ιδιώτης</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-1">
+            <label class="font-extrabold text-gray-800">Επιλογή Αγοραστή</label>
+            <button type="button" onclick="openNewBuyerFromSale()" class="text-xs font-extrabold text-blue-800 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-lg hover:bg-blue-100 transition">
+              + Νέος Πελάτης
+            </button>
+          </div>
+          <select id="inputSaleBuyerSelect" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none"></select>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block font-bold text-gray-700 mb-1">Χωράφι</label>
-            <select id="inputMillField" class="w-full border border-gray-300 rounded-xl px-2.5 py-1.5 font-semibold focus:border-green-700 focus:outline-none"></select>
+            <label class="block font-extrabold text-gray-800 mb-1">Ποσότητα (kg)</label>
+            <input id="inputSaleKg" type="number" step="1" placeholder="π.χ. 100" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-gray-950 focus:border-green-700 focus:outline-none">
           </div>
           <div>
-            <label class="block font-bold text-gray-700 mb-1">Ημερομηνία</label>
-            <input id="inputMillDate" type="date" class="w-full border border-gray-300 rounded-xl px-2.5 py-1.5 font-medium focus:border-green-700 focus:outline-none">
+            <label class="block font-extrabold text-gray-800 mb-1">Τιμή (€/kg)</label>
+            <input id="inputSalePrice" type="number" step="0.1" placeholder="π.χ. 7.50" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-green-900 focus:border-green-700 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-extrabold text-gray-800 mb-1">Ημερομηνία</label>
+          <input id="inputSaleDate" type="date" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none">
+        </div>
+
+        <!-- ΚΟΥΜΠΙΑ ΦΩΤΟΓΡΑΦΙΑΣ / ΠΑΡΑΣΤΑΤΙΚΟΥ -->
+        <div id="photoBox_sale"></div>
+
+        <div class="p-3 bg-green-50 border border-green-300 rounded-xl text-center">
+          <div class="text-xs text-gray-800 font-extrabold">Σύνολο Είσπραξης</div>
+          <div id="saleTotalPreview" class="text-xl font-black text-green-950 mt-0.5">0,00 €</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 mt-4">
+        <button onclick="closeAddSaleModal()" class="py-2.5 rounded-xl border border-gray-300 text-gray-800 font-extrabold text-sm active:scale-95 transition">
+          Ακύρωση
+        </button>
+        <button onclick="saveSale()" class="py-2.5 rounded-xl bg-[#2d5a27] text-white font-extrabold text-sm shadow-sm active:scale-95 transition">
+          Αποθήκευση
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ΕΠΙΔΟΤΗΣΗΣ -->
+  <div id="addSubsidyModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-3">
+        <h3 id="modalSubsidyTitle" class="font-extrabold text-base text-gray-950 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-emerald-800">account_balance</span>
+          <span>Καταχώριση Επιδότησης</span>
+        </h3>
+        <button onclick="closeAddSubsidyModal()" class="text-gray-600 hover:text-gray-900 font-bold text-xl">✕</button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block font-extrabold text-gray-800 mb-1">Είδος Επιδότησης</label>
+          <select id="inputSubsidyType" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-emerald-700 focus:outline-none">
+            <option value="🏛️ Βασική Ενίσχυση (ΟΠΕΚΕΠΕ)">🏛️ Βασική Ενίσχυση (ΟΠΕΚΕΠΕ)</option>
+            <option value="🌿 Οικολογικά Σχήματα">🌿 Οικολογικά Σχήματα</option>
+            <option value="🫒 Συνδεδεμένη Ελαιολάδου">🫒 Συνδεδεμένη Ελαιολάδου</option>
+            <option value="⛰️ Εξισωτική Αποζημίωση">⛰️ Εξισωτική Αποζημίωση</option>
+            <option value="⛈️ Αποζημίωση ΕΛΓΑ">⛈️ Αποζημίωση ΕΛΓΑ</option>
+            <option value="💶 Άλλη Κρατική Επιδότηση">💶 Άλλη Κρατική Επιδότηση</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-extrabold text-gray-800 mb-1">Ποσό (€)</label>
+            <input id="inputSubsidyAmount" type="number" step="0.5" placeholder="π.χ. 450.00" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-emerald-900 focus:border-emerald-700 focus:outline-none">
+          </div>
+          <div>
+            <label class="block font-extrabold text-gray-800 mb-1">Ημερομηνία</label>
+            <input id="inputSubsidyDate" type="date" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-emerald-700 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-extrabold text-gray-800 mb-1">Σημειώσεις</label>
+          <input id="inputSubsidyNotes" type="text" placeholder="π.χ. Προκαταβολή 70%, Εκκαθάριση..." class="w-full border border-gray-300 rounded-xl px-3 py-2 font-semibold text-gray-950 focus:border-emerald-700 focus:outline-none">
+        </div>
+
+        <!-- ΚΟΥΜΠΙΑ ΦΩΤΟΓΡΑΦΙΑΣ / ΠΑΡΑΣΤΑΤΙΚΟΥ -->
+        <div id="photoBox_subsidy"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 mt-4">
+        <button onclick="closeAddSubsidyModal()" class="py-2.5 rounded-xl border border-gray-300 text-gray-800 font-extrabold text-sm active:scale-95 transition">
+          Ακύρωση
+        </button>
+        <button onclick="saveSubsidy()" class="py-2.5 rounded-xl bg-[#386641] text-white font-extrabold text-sm shadow-sm active:scale-95 transition">
+          Αποθήκευση
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ΕΛΑΙΟΤΡΙΒΕΙΟΥ -->
+  <div id="addMillingModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-3">
+        <h3 id="modalMillingTitle" class="font-extrabold text-base text-gray-950 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-green-800">factory</span>
+          <span>Καταγραφή Αλέσματος</span>
+        </h3>
+        <button onclick="closeAddMillingModal()" class="text-gray-600 hover:text-gray-900 font-bold text-xl">✕</button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block font-extrabold text-gray-800 mb-1">Όνομα Ελαιοτριβείου</label>
+          <input id="inputMillName" type="text" placeholder="π.χ. Ελαιοτριβείο Παπαδόπουλος" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-extrabold text-gray-800 mb-1">Χωράφι</label>
+            <select id="inputMillField" class="w-full border border-gray-300 rounded-xl px-2.5 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none"></select>
+          </div>
+          <div>
+            <label class="block font-extrabold text-gray-800 mb-1">Ημερομηνία</label>
+            <input id="inputMillDate" type="date" class="w-full border border-gray-300 rounded-xl px-2.5 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none">
           </div>
         </div>
 
         <div class="grid grid-cols-3 gap-2">
           <div>
-            <label class="block font-bold text-gray-700 mb-1">Καρπός (kg)</label>
-            <input id="inputMillOlives" type="number" step="1" placeholder="1000" class="w-full border border-gray-300 rounded-xl px-2 py-1.5 font-bold text-gray-900 focus:border-green-700 focus:outline-none">
+            <label class="block text-xs font-extrabold text-gray-800 mb-1">Καρπός (kg)</label>
+            <input id="inputMillOlives" type="number" step="1" placeholder="1000" class="w-full border border-gray-300 rounded-xl px-2 py-2 font-black text-gray-950 focus:border-green-700 focus:outline-none">
           </div>
           <div>
-            <label class="block font-bold text-gray-700 mb-1">Λάδι (kg)</label>
-            <input id="inputMillOil" type="number" step="0.5" placeholder="200" class="w-full border border-gray-300 rounded-xl px-2 py-1.5 font-bold text-gray-900 focus:border-green-700 focus:outline-none">
+            <label class="block text-xs font-extrabold text-gray-800 mb-1">Λάδι (kg)</label>
+            <input id="inputMillOil" type="number" step="0.5" placeholder="200" class="w-full border border-gray-300 rounded-xl px-2 py-2 font-black text-gray-950 focus:border-green-700 focus:outline-none">
           </div>
           <div>
-            <label class="block font-bold text-gray-700 mb-1">Δικαίωμα (kg)</label>
-            <input id="inputMillFee" type="number" step="0.5" placeholder="20" class="w-full border border-gray-300 rounded-xl px-2 py-1.5 font-bold text-amber-800 focus:border-green-700 focus:outline-none">
+            <label class="block text-xs font-extrabold text-gray-800 mb-1">Δικαίωμα (kg)</label>
+            <input id="inputMillFee" type="number" step="0.5" placeholder="20" class="w-full border border-gray-300 rounded-xl px-2 py-2 font-black text-amber-800 focus:border-green-700 focus:outline-none">
           </div>
         </div>
 
-        <div class="p-3 bg-green-50 border border-green-200 rounded-xl space-y-1 mt-2">
-          <div class="flex justify-between font-black text-green-900 text-sm">
+        <!-- ΚΟΥΜΠΙΑ ΦΩΤΟΓΡΑΦΙΑΣ / ΠΑΡΑΣΤΑΤΙΚΟΥ -->
+        <div id="photoBox_milling"></div>
+
+        <div class="p-3 bg-green-50 border border-green-300 rounded-xl space-y-1 mt-2">
+          <div class="flex justify-between font-black text-green-950 text-base">
             <span>Καθαρό Λάδι:</span>
             <span id="millCleanPreview">0,0 kg</span>
           </div>
-          <div class="flex justify-between text-gray-700 font-semibold text-xs">
+          <div class="flex justify-between text-gray-800 font-bold text-xs">
             <span>Απόδοση:</span>
             <span id="millRendementPreview">1 : 0,0 (0,0%)</span>
           </div>
@@ -418,79 +668,31 @@
       </div>
 
       <div class="grid grid-cols-2 gap-2 mt-4">
-        <button onclick="closeAddMillingModal()" class="py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold text-xs active:scale-95 transition">
+        <button onclick="closeAddMillingModal()" class="py-2.5 rounded-xl border border-gray-300 text-gray-800 font-extrabold text-sm active:scale-95 transition">
           Ακύρωση
         </button>
-        <button onclick="saveMilling()" class="py-2.5 rounded-xl bg-[#2d5a27] text-white font-bold text-xs shadow-sm active:scale-95 transition">
+        <button onclick="saveMilling()" class="py-2.5 rounded-xl bg-[#2d5a27] text-white font-extrabold text-sm shadow-sm active:scale-95 transition">
           Αποθήκευση
         </button>
       </div>
     </div>
   </div>
 
-  <div id="addSaleModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto">
-      <div class="flex justify-between items-center mb-3">
-        <h3 id="modalSaleTitle" class="font-bold text-base text-gray-900 flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-green-700">payments</span>
-          <span>Καταγραφή Πώλησης Λαδιού</span>
-        </h3>
-        <button onclick="closeAddSaleModal()" class="text-gray-400 hover:text-gray-600 text-lg">✕</button>
-      </div>
-
-      <div class="space-y-2.5 text-xs">
-        <div>
-          <label class="block font-bold text-gray-700 mb-1">Αγοραστής / Σημείωση</label>
-          <input id="inputSaleBuyer" type="text" placeholder="π.χ. Έμπορος, Ιδιώτης - Γιώργος" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-semibold focus:border-green-700 focus:outline-none">
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block font-bold text-gray-700 mb-1">Ποσότητα (kg)</label>
-            <input id="inputSaleKg" type="number" step="1" placeholder="π.χ. 100" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-bold text-gray-900 focus:border-green-700 focus:outline-none">
-          </div>
-          <div>
-            <label class="block font-bold text-gray-700 mb-1">Τιμή (€/kg)</label>
-            <input id="inputSalePrice" type="number" step="0.1" placeholder="π.χ. 7.50" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-bold text-green-800 focus:border-green-700 focus:outline-none">
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-bold text-gray-700 mb-1">Ημερομηνία</label>
-          <input id="inputSaleDate" type="date" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-medium focus:border-green-700 focus:outline-none">
-        </div>
-
-        <div class="p-3 bg-green-50 border border-green-200 rounded-xl text-center">
-          <div class="text-xs text-gray-600 font-bold">Σύνολο Είσπραξης</div>
-          <div id="saleTotalPreview" class="text-lg font-black text-green-900 mt-0.5">0,00 €</div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2 mt-4">
-        <button onclick="closeAddSaleModal()" class="py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold text-xs active:scale-95 transition">
-          Ακύρωση
-        </button>
-        <button onclick="saveSale()" class="py-2.5 rounded-xl bg-[#2d5a27] text-white font-bold text-xs shadow-sm active:scale-95 transition">
-          Αποθήκευση
-        </button>
-      </div>
-    </div>
-  </div>
-
+  <!-- MODAL ΕΡΓΑΣΙΑΣ -->
   <div id="addTaskModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-3">
-        <h3 id="modalTaskTitle" class="font-bold text-base text-gray-900 flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-green-700">assignment</span>
+        <h3 id="modalTaskTitle" class="font-extrabold text-base text-gray-950 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-green-800">assignment</span>
           <span>Καταγραφή Εργασίας</span>
         </h3>
-        <button onclick="closeAddTaskModal()" class="text-gray-400 hover:text-gray-600 text-lg">✕</button>
+        <button onclick="closeAddTaskModal()" class="text-gray-600 hover:text-gray-900 font-bold text-xl">✕</button>
       </div>
 
-      <div class="space-y-2.5 text-xs">
+      <div class="space-y-3 text-sm">
         <div>
-          <label class="block font-bold text-gray-700 mb-1">Τύπος Εργασίας</label>
-          <select id="inputTaskType" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-semibold focus:border-green-700 focus:outline-none">
+          <label class="block font-extrabold text-gray-800 mb-1">Τύπος Εργασίας</label>
+          <select id="inputTaskType" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none">
             <option value="✂️ Κλάδεμα">✂️ Κλάδεμα</option>
             <option value="🌧️ Ψεκασμός (Φυτοπροστασία)">🌧️ Ψεκασμός (Φυτοπροστασία)</option>
             <option value="🌱 Λίπανση">🌱 Λίπανση</option>
@@ -502,57 +704,61 @@
         </div>
 
         <div>
-          <label class="block font-bold text-gray-700 mb-1">Χωράφι</label>
-          <select id="inputTaskField" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-semibold focus:border-green-700 focus:outline-none"></select>
+          <label class="block font-extrabold text-gray-800 mb-1">Χωράφι</label>
+          <select id="inputTaskField" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none"></select>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block font-bold text-gray-700 mb-1">Ημερομηνία</label>
-            <input id="inputTaskDate" type="date" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-medium focus:border-green-700 focus:outline-none">
+            <label class="block font-extrabold text-gray-800 mb-1">Ημερομηνία</label>
+            <input id="inputTaskDate" type="date" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none">
           </div>
           <div>
-            <label class="block font-bold text-gray-700 mb-1">Κόστος / Μεροκάματα (€)</label>
-            <input id="inputTaskCost" type="number" step="1" placeholder="π.χ. 80" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-bold text-gray-900 focus:border-green-700 focus:outline-none">
+            <label class="block font-extrabold text-gray-800 mb-1">Κόστος (€)</label>
+            <input id="inputTaskCost" type="number" step="1" placeholder="π.χ. 80" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-gray-950 focus:border-green-700 focus:outline-none">
           </div>
         </div>
 
         <div>
-          <label class="block font-bold text-gray-700 mb-1">Σημειώσεις / Εργάτες / Σκεύασμα</label>
-          <textarea id="inputTaskNotes" rows="2" placeholder="π.χ. 2 εργάτες, Χαλκός 2kg, Βόριο..." class="w-full border border-gray-300 rounded-xl p-2.5 focus:border-green-700 focus:outline-none"></textarea>
+          <label class="block font-extrabold text-gray-800 mb-1">Σημειώσεις / Σκεύασμα</label>
+          <textarea id="inputTaskNotes" rows="2" placeholder="π.χ. 2 εργάτες, Χαλκός 2kg, Βόριο..." class="w-full border border-gray-300 rounded-xl p-2.5 font-semibold text-gray-950 focus:border-green-700 focus:outline-none"></textarea>
         </div>
+
+        <!-- ΚΟΥΜΠΙΑ ΦΩΤΟΓΡΑΦΙΑΣ / ΠΑΡΑΣΤΑΤΙΚΟΥ -->
+        <div id="photoBox_task"></div>
       </div>
 
       <div class="grid grid-cols-2 gap-2 mt-4">
-        <button onclick="closeAddTaskModal()" class="py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold text-xs active:scale-95 transition">
+        <button onclick="closeAddTaskModal()" class="py-2.5 rounded-xl border border-gray-300 text-gray-800 font-extrabold text-sm active:scale-95 transition">
           Ακύρωση
         </button>
-        <button onclick="saveTask()" class="py-2.5 rounded-xl bg-[#2d5a27] text-white font-bold text-xs shadow-sm active:scale-95 transition">
+        <button onclick="saveTask()" class="py-2.5 rounded-xl bg-[#2d5a27] text-white font-extrabold text-sm shadow-sm active:scale-95 transition">
           Αποθήκευση
         </button>
       </div>
     </div>
   </div>
 
+  <!-- MODAL ΕΞΟΔΩΝ -->
   <div id="addPurchaseModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-3">
-        <h3 id="modalPurchaseTitle" class="font-bold text-base text-gray-900 flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-amber-600">receipt_long</span>
+        <h3 id="modalPurchaseTitle" class="font-extrabold text-base text-gray-950 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-amber-700">receipt_long</span>
           <span>Καταχώριση Εξόδου / Αγοράς</span>
         </h3>
-        <button onclick="closeAddPurchaseModal()" class="text-gray-400 hover:text-gray-600 text-lg">✕</button>
+        <button onclick="closeAddPurchaseModal()" class="text-gray-600 hover:text-gray-900 font-bold text-xl">✕</button>
       </div>
 
-      <div class="space-y-2.5 text-xs">
+      <div class="space-y-3 text-sm">
         <div>
-          <label class="block font-bold text-gray-700 mb-1">Περιγραφή Είδους</label>
-          <input id="inputPurchaseTitle" type="text" placeholder="π.χ. Αλυσοπρίονο, Δίχτυα 5x8, Βενζίνη" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-semibold focus:border-green-700 focus:outline-none">
+          <label class="block font-extrabold text-gray-800 mb-1">Περιγραφή Είδους</label>
+          <input id="inputPurchaseTitle" type="text" placeholder="π.χ. Αλυσοπρίονο, Δίχτυα 5x8, Βενζίνη" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none">
         </div>
 
         <div>
-          <label class="block font-bold text-gray-700 mb-1">Κατηγορία</label>
-          <select id="inputPurchaseCategory" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-semibold focus:border-green-700 focus:outline-none">
+          <label class="block font-extrabold text-gray-800 mb-1">Κατηγορία</label>
+          <select id="inputPurchaseCategory" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none">
             <option value="🛠️ Μηχανήματα & Εργαλεία">🛠️ Μηχανήματα & Εργαλεία</option>
             <option value="🕸️ Δίχτυα & Σάκοι">🕸️ Δίχτυα & Σάκοι</option>
             <option value="⛽ Καύσιμα & Λιπαντικά">⛽ Καύσιμα & Λιπαντικά</option>
@@ -563,106 +769,110 @@
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block font-bold text-gray-700 mb-1">Ημερομηνία</label>
-            <input id="inputPurchaseDate" type="date" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-medium focus:border-green-700 focus:outline-none">
+            <label class="block font-extrabold text-gray-800 mb-1">Ημερομηνία</label>
+            <input id="inputPurchaseDate" type="date" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none">
           </div>
           <div>
-            <label class="block font-bold text-gray-700 mb-1">Ποσό (€)</label>
-            <input id="inputPurchaseCost" type="number" step="0.5" placeholder="π.χ. 120.00" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-bold text-gray-900 focus:border-green-700 focus:outline-none">
+            <label class="block font-extrabold text-gray-800 mb-1">Ποσό (€)</label>
+            <input id="inputPurchaseCost" type="number" step="0.5" placeholder="π.χ. 120.00" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-gray-950 focus:border-green-700 focus:outline-none">
           </div>
         </div>
 
         <div>
-          <label class="block font-bold text-gray-700 mb-1">Σημειώσεις / Κατάστημα</label>
-          <input id="inputPurchaseNotes" type="text" placeholder="π.χ. Αγροεφόδια Παπαδόπουλος" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-medium focus:border-green-700 focus:outline-none">
+          <label class="block font-extrabold text-gray-800 mb-1">Σημειώσεις / Κατάστημα</label>
+          <input id="inputPurchaseNotes" type="text" placeholder="π.χ. Αγροεφόδια Παπαδόπουλος" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-semibold text-gray-950 focus:border-green-700 focus:outline-none">
         </div>
+
+        <!-- ΚΟΥΜΠΙΑ ΦΩΤΟΓΡΑΦΙΑΣ / ΠΑΡΑΣΤΑΤΙΚΟΥ -->
+        <div id="photoBox_purchase"></div>
       </div>
 
       <div class="grid grid-cols-2 gap-2 mt-4">
-        <button onclick="closeAddPurchaseModal()" class="py-2.5 rounded-xl border border-gray-300 text-gray-700 font-bold text-xs active:scale-95 transition">
+        <button onclick="closeAddPurchaseModal()" class="py-2.5 rounded-xl border border-gray-300 text-gray-800 font-extrabold text-sm active:scale-95 transition">
           Ακύρωση
         </button>
-        <button onclick="savePurchase()" class="py-2.5 rounded-xl bg-[#b38600] text-white font-bold text-xs shadow-sm active:scale-95 transition">
+        <button onclick="savePurchase()" class="py-2.5 rounded-xl bg-[#b38600] text-white font-extrabold text-sm shadow-sm active:scale-95 transition">
           Αποθήκευση
         </button>
       </div>
     </div>
   </div>
 
+  <!-- MODAL ΑΝΑΛΥΤΙΚΟΥ ΚΑΙΡΟΥ -->
   <div id="weatherDetailModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative max-h-[92vh] overflow-y-auto">
-      <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+      <div class="flex justify-between items-center pb-2 border-b border-gray-200">
         <div>
-          <h3 id="detailDayTitle" class="font-bold text-base text-gray-900">Πρόγνωση Καιρού</h3>
-          <p id="detailFieldName" class="text-xs text-gray-500">Ελαιώνας</p>
+          <h3 id="detailDayTitle" class="font-extrabold text-base text-gray-950">Πρόγνωση Καιρού</h3>
+          <p id="detailFieldName" class="text-xs font-bold text-gray-700">Ελαιώνας</p>
         </div>
-        <button id="closeWeatherDetailBtn" class="text-gray-400 hover:text-gray-600 text-lg p-1">✕</button>
+        <button id="closeWeatherDetailBtn" class="text-gray-600 hover:text-gray-950 font-bold text-xl p-1">✕</button>
       </div>
 
-      <div class="my-3 p-3.5 bg-green-50 border border-green-200 rounded-2xl text-center">
+      <div class="my-3 p-3.5 bg-green-50 border border-green-300 rounded-2xl text-center">
         <div id="detailIcon" class="text-4xl my-0.5">☀️</div>
-        <div id="detailTempRange" class="text-2xl font-black text-gray-900">12° / 4°</div>
-        <div id="detailConditionText" class="text-xs font-bold text-green-900 mt-1">Ηλιοφάνεια</div>
+        <div id="detailTempRange" class="text-2xl font-black text-gray-950">12° / 4°</div>
+        <div id="detailConditionText" class="text-sm font-extrabold text-green-950 mt-1">Ηλιοφάνεια</div>
       </div>
 
-      <div class="grid grid-cols-3 gap-2 text-center mb-3 text-xs">
+      <div class="grid grid-cols-3 gap-2 text-center mb-3 text-sm">
         <div class="p-2 bg-blue-50 rounded-xl border border-blue-200">
-          <div class="text-[10px] font-bold text-gray-500">Βροχή</div>
-          <div id="detailRainVal" class="font-black text-blue-900 mt-0.5">0,0 mm</div>
+          <div class="text-xs font-extrabold text-gray-700">Βροχή</div>
+          <div id="detailRainVal" class="font-black text-blue-950 mt-0.5">0,0 mm</div>
         </div>
-        <div class="p-2 bg-gray-100 rounded-xl border border-gray-200">
-          <div class="text-[10px] font-bold text-gray-500">Άνεμος</div>
-          <div id="detailWindVal" class="font-black text-gray-900 mt-0.5">12 km/h</div>
+        <div class="p-2 bg-gray-100 rounded-xl border border-gray-300">
+          <div class="text-xs font-extrabold text-gray-700">Άνεμος</div>
+          <div id="detailWindVal" class="font-black text-gray-950 mt-0.5">12 km/h</div>
         </div>
         <div class="p-2 bg-amber-50 rounded-xl border border-amber-200">
-          <div class="text-[10px] font-bold text-gray-500">Υγρασία</div>
-          <div id="detailHumidityVal" class="font-black text-amber-900 mt-0.5">65%</div>
+          <div class="text-xs font-extrabold text-gray-700">Υγρασία</div>
+          <div id="detailHumidityVal" class="font-black text-amber-950 mt-0.5">65%</div>
         </div>
       </div>
 
-      <div id="detailAgroSafety" class="p-2.5 rounded-xl border text-xs font-semibold space-y-1 mb-3"></div>
+      <div id="detailAgroSafety" class="p-2.5 rounded-xl border text-sm font-bold space-y-1 mb-3"></div>
 
       <div class="flex justify-between items-center mb-1.5">
-        <h4 class="font-bold text-xs text-gray-900">Ωριαία Πρόγνωση (24 Ώρες)</h4>
-        <span class="text-[10px] text-gray-500">Σύρετε ‹ ›</span>
+        <h4 class="font-extrabold text-sm text-gray-950">Ωριαία Πρόγνωση (24 Ώρες)</h4>
+        <span class="text-xs font-bold text-gray-700">Σύρετε ‹ ›</span>
       </div>
 
-      <div id="detailHourlyRow" class="flex overflow-x-auto gap-2 py-2 px-1 custom-scrollbar cursor-grab active:cursor-grabbing border border-gray-200 rounded-2xl bg-gray-50"></div>
+      <div id="detailHourlyRow" class="flex overflow-x-auto gap-2 py-2 px-1 custom-scrollbar cursor-grab active:cursor-grabbing border border-gray-300 rounded-2xl bg-gray-50"></div>
     </div>
   </div>
 
-  <!-- MODAL ΠΡΟΣΘΗΚΗΣ ΧΩΡΑΦΙΟΥ -->
+  <!-- MODAL ΧΩΡΑΦΙΟΥ -->
   <div id="addFieldModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
     <div class="bg-white w-full max-w-sm rounded-3xl p-4 shadow-2xl relative max-h-[94vh] overflow-y-auto">
-      <h3 id="modalFieldTitle" class="font-bold text-base text-gray-900 mb-3 flex items-center justify-between">
+      <h3 id="modalFieldTitle" class="font-extrabold text-base text-gray-950 mb-3 flex items-center justify-between">
         <span>Προσθήκη Χωραφιού</span>
-        <button id="cancelAddFieldIcon" class="text-gray-400 hover:text-gray-600 text-lg">✕</button>
+        <button id="cancelAddFieldIcon" class="text-gray-600 hover:text-gray-950 font-bold text-xl">✕</button>
       </h3>
       
-      <div class="space-y-2.5 text-xs">
+      <div class="space-y-3 text-sm">
         <div>
-          <label class="block font-bold text-gray-700 mb-1">Όνομα / Τοποθεσία</label>
-          <input id="inputFieldName" type="text" placeholder="π.χ. Λαγκάδα, Άγιος Γεώργιος" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-semibold focus:border-green-700 focus:outline-none">
+          <label class="block font-extrabold text-gray-800 mb-1">Όνομα / Τοποθεσία</label>
+          <input id="inputFieldName" type="text" placeholder="π.χ. Λαγκάδα, Άγιος Γεώργιος" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none">
         </div>
         
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block font-bold text-gray-700 mb-1">Στρέμματα</label>
-            <input id="inputFieldStremmata" type="number" step="0.1" placeholder="π.χ. 4.5" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-semibold focus:border-green-700 focus:outline-none">
+            <label class="block font-extrabold text-gray-800 mb-1">Στρέμματα</label>
+            <input id="inputFieldStremmata" type="number" step="0.1" placeholder="π.χ. 4.5" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none">
           </div>
           <div>
-            <label class="block font-bold text-gray-700 mb-1">Αριθμός Δέντρων</label>
-            <input id="inputFieldTrees" type="number" placeholder="π.χ. 75" class="w-full border border-gray-300 rounded-xl px-3 py-1.5 font-semibold focus:border-green-700 focus:outline-none">
+            <label class="block font-extrabold text-gray-800 mb-1">Αριθμός Δέντρων</label>
+            <input id="inputFieldTrees" type="number" placeholder="π.χ. 75" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-bold text-gray-950 focus:border-green-700 focus:outline-none">
           </div>
         </div>
 
         <div>
-          <label class="block font-bold text-gray-700 mb-1">Τύπος Καλλιέργειας</label>
+          <label class="block font-extrabold text-gray-800 mb-1">Τύπος Καλλιέργειας</label>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btnIrrigated" onclick="setIrrigation(true)" class="py-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-800 font-bold flex items-center justify-center gap-1 transition">
+            <button type="button" id="btnIrrigated" onclick="setIrrigation(true)" class="py-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-900 font-extrabold text-xs flex items-center justify-center gap-1 transition">
               <span>💧 Αρδευόμενο</span>
             </button>
-            <button type="button" id="btnDry" onclick="setIrrigation(false)" class="py-2 rounded-xl border border-gray-300 text-gray-700 font-semibold flex items-center justify-center gap-1 transition">
+            <button type="button" id="btnDry" onclick="setIrrigation(false)" class="py-2 rounded-xl border border-gray-300 text-gray-800 font-bold text-xs flex items-center justify-center gap-1 transition">
               <span>🏜️ Ξηρικό</span>
             </button>
           </div>
@@ -670,8 +880,8 @@
 
         <div>
           <div class="flex justify-between items-center mb-1">
-            <label class="font-bold text-gray-700">Θέση στον Χάρτη</label>
-            <button type="button" onclick="getCurrentLocation()" class="text-green-800 font-bold flex items-center gap-0.5 hover:underline">
+            <label class="font-extrabold text-gray-800">Θέση στον Χάρτη</label>
+            <button type="button" onclick="getCurrentLocation()" class="text-green-800 font-extrabold text-xs flex items-center gap-0.5 hover:underline">
               <span>📍 Χρήση GPS</span>
             </button>
           </div>
@@ -679,13 +889,16 @@
           <input id="inputFieldLat" type="hidden">
           <input id="inputFieldLng" type="hidden">
         </div>
+
+        <!-- ΚΟΥΜΠΙΑ ΦΩΤΟΓΡΑΦΙΑΣ / ΠΑΡΑΣΤΑΤΙΚΟΥ ΧΩΡΑΦΙΟΥ -->
+        <div id="photoBox_field"></div>
       </div>
 
       <div class="grid grid-cols-2 gap-2 mt-4">
-        <button id="cancelAddFieldBtn" class="py-2 rounded-xl border border-gray-300 text-gray-700 font-bold text-xs active:scale-95 transition">
+        <button id="cancelAddFieldBtn" class="py-2.5 rounded-xl border border-gray-300 text-gray-800 font-extrabold text-sm active:scale-95 transition">
           Ακύρωση
         </button>
-        <button id="saveFieldBtn" class="py-2 rounded-xl bg-[#2d5a27] text-white font-bold text-xs shadow-sm active:scale-95 transition">
+        <button id="saveFieldBtn" class="py-2.5 rounded-xl bg-[#2d5a27] text-white font-extrabold text-sm shadow-sm active:scale-95 transition">
           Αποθήκευση
         </button>
       </div>
@@ -696,25 +909,25 @@
   <div id="alertsModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative max-h-[85vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-3">
-        <h3 class="font-bold text-base text-gray-900 flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-amber-500">warning</span>
+        <h3 class="font-extrabold text-base text-gray-950 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-amber-600">warning</span>
           <span>Ειδοποιήσεις Αγρού & Καιρού</span>
         </h3>
-        <button id="closeAlertsBtn" class="text-gray-400 hover:text-gray-600">✕</button>
+        <button id="closeAlertsBtn" class="text-gray-600 hover:text-gray-950 font-bold text-xl">✕</button>
       </div>
 
-      <div class="p-3 bg-green-50 border border-green-200 rounded-2xl mb-3 space-y-2 text-xs">
+      <div class="p-3 bg-green-50 border border-green-300 rounded-2xl mb-3 space-y-2 text-xs">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-green-800 text-base">notifications_active</span>
-            <span class="font-bold text-green-900">Push Notifications</span>
+            <span class="material-symbols-outlined text-green-900 text-lg">notifications_active</span>
+            <span class="font-extrabold text-green-950 text-sm">Push Notifications</span>
           </div>
-          <span id="pushStatusText" class="text-gray-500 font-semibold">Ανενεργό</span>
+          <span id="pushStatusText" class="text-gray-700 font-bold">Ανενεργό</span>
         </div>
-        <p class="text-gray-700 leading-tight">Λάβετε άμεση ειδοποίηση σε περιπτώσεις παγετού ή θυελλωδών ανέμων.</p>
+        <p class="text-gray-800 font-semibold leading-snug">Λάβετε άμεση ειδοποίηση σε περιπτώσεις παγετού ή θυελλωδών ανέμων.</p>
         <div class="flex gap-2 pt-1">
-          <button id="enablePushBtn" onclick="requestPushPermission()" class="flex-1 bg-[#2d5a27] text-white py-1.5 rounded-xl font-bold active:scale-95 transition">Ενεργοποίηση</button>
-          <button onclick="testPushNotification()" class="bg-white border border-gray-300 text-gray-800 py-1.5 px-2.5 rounded-xl font-semibold active:scale-95 transition">Δοκιμή</button>
+          <button id="enablePushBtn" onclick="requestPushPermission()" class="flex-1 bg-[#2d5a27] text-white py-2 rounded-xl font-extrabold active:scale-95 transition">Ενεργοποίηση</button>
+          <button onclick="testPushNotification()" class="bg-white border border-gray-300 text-gray-900 py-2 px-3 rounded-xl font-bold active:scale-95 transition">Δοκιμή</button>
         </div>
       </div>
       
@@ -724,59 +937,385 @@
 
   <!-- MODAL ΥΠΟΛΟΓΙΣΤΗ -->
   <div id="calculatorModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative text-xs">
-      <h3 class="font-bold text-base text-gray-900 mb-3">Υπολογιστής Ελαιολάδου</h3>
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl relative text-sm">
+      <h3 class="font-extrabold text-base text-gray-950 mb-3">Υπολογιστής Ελαιολάδου</h3>
       <div class="space-y-2.5">
         <div>
-          <label class="block font-bold text-gray-700 mb-1">Κιλά (kg)</label>
-          <input id="calcKg" type="number" value="100" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-sm text-gray-900 focus:border-green-700 focus:outline-none">
+          <label class="block font-extrabold text-gray-800 mb-1">Κιλά (kg)</label>
+          <input id="calcKg" type="number" value="100" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-base text-gray-950 focus:border-green-700 focus:outline-none">
         </div>
         <div>
-          <label class="block font-bold text-gray-700 mb-1">Τιμή (€/kg)</label>
-          <input id="calcPrice" type="number" step="0.1" value="6.00" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-sm text-gray-900 focus:border-green-700 focus:outline-none">
+          <label class="block font-extrabold text-gray-800 mb-1">Τιμή (€/kg)</label>
+          <input id="calcPrice" type="number" step="0.1" value="6.00" class="w-full border border-gray-300 rounded-xl px-3 py-2 font-black text-base text-gray-950 focus:border-green-700 focus:outline-none">
         </div>
       </div>
 
-      <div class="my-3 bg-gray-50 p-3 rounded-2xl space-y-1 text-gray-900 border border-gray-200">
-        <div class="flex items-center gap-2 font-bold"><span class="text-green-700">•</span><span id="litresResult">109,2 λίτρα</span></div>
-        <div class="flex items-center gap-2 font-bold"><span class="text-green-700">•</span><span id="cansResult">5,9 τενεκέδες των 17 kg</span></div>
-        <div class="flex items-center gap-2 pt-1 border-t border-gray-200 font-black text-green-800 text-sm"><span class="text-green-700">•</span><span id="totalValueResult">Σύνολο: 600,00 €</span></div>
+      <div class="my-3 bg-gray-50 p-3.5 rounded-2xl space-y-1.5 text-gray-950 border border-gray-300">
+        <div class="flex items-center gap-2 font-bold"><span class="text-green-800">•</span><span id="litresResult">109,2 λίτρα</span></div>
+        <div class="flex items-center gap-2 font-bold"><span class="text-green-800">•</span><span id="cansResult">5,9 τενεκέδες των 17 kg</span></div>
+        <div class="flex items-center gap-2 pt-1.5 border-t border-gray-300 font-black text-green-900 text-base"><span class="text-green-800">•</span><span id="totalValueResult">Σύνολο: 600,00 €</span></div>
       </div>
 
-      <button id="closeCalculatorBtn" class="w-full bg-[#2d5a27] text-white py-2 rounded-xl font-bold active:scale-95 transition">Κλείσιμο</button>
+      <button id="closeCalculatorBtn" class="w-full bg-[#2d5a27] text-white py-2.5 rounded-xl font-extrabold active:scale-95 transition">Κλείσιμο</button>
     </div>
   </div>
 
-  <!-- ================= 6-ITEM BOTTOM NAVIGATION BAR (ΑΝΑΓΛΥΦΑ & ΕΓΧΡΩΜΑ) ================= -->
-  <nav class="bg-gray-100 border-t border-gray-200 fixed bottom-0 left-0 right-0 max-w-md mx-auto flex justify-around items-center py-1.5 px-1.5 z-20 shadow-lg gap-1">
-    <button onclick="switchTab('home')" id="tabHome" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-green-50 text-[#2d5a27] font-black text-[10px] shadow-md border-2 border-[#2d5a27] transition-all">
-      <span class="material-symbols-outlined text-xl">home</span>
+  <!-- ================= 6-ITEM BOTTOM NAVIGATION BAR ================= -->
+  <nav class="bg-gray-100 border-t border-gray-300 fixed bottom-0 left-0 right-0 max-w-md mx-auto flex justify-around items-center py-1.5 px-1 z-20 shadow-lg gap-1">
+    <button onclick="switchTab('home')" id="tabHome" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-green-100 text-[#2d5a27] font-black text-[11px] tracking-tight shadow-md border-2 border-[#2d5a27] transition-all">
+      <span class="material-symbols-outlined text-2xl">home</span>
       <span>Αρχική</span>
     </button>
-    <button onclick="switchTab('fields')" id="tabFields" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-emerald-700 font-bold text-[10px] shadow-sm border border-emerald-200 transition-all">
-      <span class="material-symbols-outlined text-xl">park</span>
+    <button onclick="switchTab('fields')" id="tabFields" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-emerald-800 font-extrabold text-[11px] tracking-tight shadow-sm border border-emerald-300 transition-all">
+      <span class="material-symbols-outlined text-2xl">park</span>
       <span>Χωράφια</span>
     </button>
-    <button onclick="switchTab('tasks')" id="tabTasks" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-teal-800 font-bold text-[10px] shadow-sm border border-teal-200 transition-all">
-      <span class="material-symbols-outlined text-xl">assignment</span>
+    <button onclick="switchTab('tasks')" id="tabTasks" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-teal-800 font-extrabold text-[11px] tracking-tight shadow-sm border border-teal-300 transition-all">
+      <span class="material-symbols-outlined text-2xl">assignment</span>
       <span>Εργασίες</span>
     </button>
-    <button onclick="switchTab('expenses')" id="tabExpenses" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-amber-700 font-bold text-[10px] shadow-sm border border-amber-200 transition-all">
-      <span class="material-symbols-outlined text-xl">receipt_long</span>
+    <button onclick="switchTab('expenses')" id="tabExpenses" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-amber-800 font-extrabold text-[11px] tracking-tight shadow-sm border border-amber-300 transition-all">
+      <span class="material-symbols-outlined text-2xl">receipt_long</span>
       <span>Έξοδα</span>
     </button>
-    <button onclick="switchTab('oil')" id="tabOil" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-blue-700 font-bold text-[10px] shadow-sm border border-blue-200 transition-all">
-      <span class="material-symbols-outlined text-xl">water_drop</span>
+    <button onclick="switchTab('oil')" id="tabOil" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-blue-800 font-extrabold text-[11px] tracking-tight shadow-sm border border-blue-300 transition-all">
+      <span class="material-symbols-outlined text-2xl">water_drop</span>
       <span>Λάδι</span>
     </button>
-    <button onclick="switchTab('finance')" id="tabFinance" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-indigo-800 font-bold text-[10px] shadow-sm border border-indigo-200 transition-all">
-      <span class="material-symbols-outlined text-xl">bar_chart</span>
+    <button onclick="switchTab('finance')" id="tabFinance" class="tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-indigo-800 font-extrabold text-[11px] tracking-tight shadow-sm border border-indigo-300 transition-all">
+      <span class="material-symbols-outlined text-2xl">bar_chart</span>
       <span>Ταμείο</span>
     </button>
   </nav>
 
   <!-- ================= JAVASCRIPT ================= -->
   <script>
+    // --- 1. INDEXED DB (ΑΠΟΘΗΚΕΥΣΗ ΦΩΤΟΓΡΑΦΙΩΝ & ΠΑΡΑΣΤΑΤΙΚΩΝ OFFLINE) ---
+    const DB_NAME = 'myOliveOil_PhotosDB';
+    const STORE_NAME = 'photos';
+    let dbInstance = null;
+
+    function openPhotosDB() {
+      return new Promise((resolve, reject) => {
+        if (dbInstance) return resolve(dbInstance);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function dbSavePhoto(id, dataUrl) {
+      const db = await openPhotosDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put({ id, dataUrl, savedAt: Date.now() });
+        tx.oncomplete = () => resolve(id);
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function dbGetPhoto(id) {
+      if (!id) return null;
+      const db = await openPhotosDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get(id);
+        req.onsuccess = () => resolve(req.result ? req.result.dataUrl : null);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function dbDeletePhoto(id) {
+      if (!id) return;
+      const db = await openPhotosDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function dbGetAllPhotos() {
+      const db = await openPhotosDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function dbClearAndPutPhotos(photoArray) {
+      const db = await openPhotosDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        store.clear();
+        (photoArray || []).forEach(p => { if (p && p.id && p.dataUrl) store.put(p); });
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    // --- 2. ΚΟΙΝΟ ΣΥΣΤΗΜΑ ΦΩΤΟΓΡΑΦΙΩΝ, ΚΑΜΕΡΑΣ & ΣΥΜΠΙΕΣΗΣ ---
+    let pendingPhotoAction = 'keep'; // 'keep', 'set', 'remove'
+    let pendingPhotoDataUrl = null;
+    let activePhotoPrefix = '';
+    let currentViewedPhotoUrl = '';
+    let currentViewedPhotoName = 'parastatiko.jpg';
+
+    function escapeAttr(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const MAX_SIZE = 1200;
+            let w = img.width, h = img.height;
+            if (w > h && w > MAX_SIZE) { h = Math.round((h * MAX_SIZE) / w); w = MAX_SIZE; }
+            else if (h >= w && h > MAX_SIZE) { w = Math.round((w * MAX_SIZE) / h); h = MAX_SIZE; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function setupModalPhotoUI(prefix, existingPhotoId) {
+      activePhotoPrefix = prefix;
+      pendingPhotoAction = 'keep';
+      pendingPhotoDataUrl = null;
+
+      const box = document.getElementById(`photoBox_${prefix}`);
+      if (!box) return;
+
+      box.innerHTML = `
+        <div class="border border-gray-300 rounded-2xl p-2.5 bg-gray-50 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-extrabold text-gray-800">📷 Φωτογραφία / Παραστατικό</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="document.getElementById('camInput_${prefix}').click()" class="py-2 rounded-xl bg-white border border-gray-300 text-gray-900 font-extrabold text-xs flex items-center justify-center gap-1 shadow-xs active:scale-95 transition">
+              <span>📷 Κάμερα</span>
+            </button>
+            <button type="button" onclick="document.getElementById('galInput_${prefix}').click()" class="py-2 rounded-xl bg-white border border-gray-300 text-gray-900 font-extrabold text-xs flex items-center justify-center gap-1 shadow-xs active:scale-95 transition">
+              <span>🖼️ Συλλογή</span>
+            </button>
+          </div>
+          <input type="file" id="camInput_${prefix}" accept="image/*" capture="environment" class="hidden" onchange="onPhotoFileSelected(event, '${prefix}')">
+          <input type="file" id="galInput_${prefix}" accept="image/*" class="hidden" onchange="onPhotoFileSelected(event, '${prefix}')">
+          <div id="photoPreview_${prefix}" class="hidden relative"></div>
+        </div>
+      `;
+
+      if (existingPhotoId) {
+        try {
+          const url = await dbGetPhoto(existingPhotoId);
+          if (url) showPhotoPreviewInModal(prefix, url);
+        } catch (e) {}
+      }
+    }
+
+    async function onPhotoFileSelected(event, prefix) {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      const previewEl = document.getElementById(`photoPreview_${prefix}`);
+      previewEl.classList.remove('hidden');
+      previewEl.innerHTML = `<div class="text-xs font-bold text-gray-700 text-center py-2">Επεξεργασία & συμπίεση εικόνας...</div>`;
+      try {
+        const compressedUrl = await compressImageFile(file);
+        pendingPhotoAction = 'set';
+        pendingPhotoDataUrl = compressedUrl;
+        showPhotoPreviewInModal(prefix, compressedUrl);
+      } catch (err) {
+        alert('Δεν ήταν δυνατή η ανάγνωση της εικόνας.');
+        previewEl.classList.add('hidden');
+      }
+    }
+
+    function showPhotoPreviewInModal(prefix, dataUrl) {
+      const previewEl = document.getElementById(`photoPreview_${prefix}`);
+      if (!previewEl) return;
+      previewEl.classList.remove('hidden');
+      previewEl.innerHTML = `
+        <div class="relative bg-white p-1.5 rounded-xl border border-gray-300 flex items-center gap-2.5">
+          <img src="${dataUrl}" class="w-16 h-16 object-cover rounded-lg border border-gray-200">
+          <div class="flex-1 text-xs font-bold text-green-900">Επισυνάφθηκε εικόνα ✅</div>
+          <button type="button" onclick="removePendingPhoto('${prefix}')" class="bg-red-50 text-red-700 border border-red-200 px-2.5 py-1.5 rounded-lg text-xs font-extrabold active:scale-95 transition">✕ Αφαίρεση</button>
+        </div>
+      `;
+    }
+
+    function removePendingPhoto(prefix) {
+      pendingPhotoAction = 'remove';
+      pendingPhotoDataUrl = null;
+      const previewEl = document.getElementById(`photoPreview_${prefix}`);
+      if (previewEl) { previewEl.innerHTML = ''; previewEl.classList.add('hidden'); }
+    }
+
+    async function commitPendingPhoto(oldPhotoId) {
+      try {
+        if (pendingPhotoAction === 'keep') return oldPhotoId || null;
+        if (pendingPhotoAction === 'remove') {
+          if (oldPhotoId) await dbDeletePhoto(oldPhotoId);
+          return null;
+        }
+        if (pendingPhotoAction === 'set' && pendingPhotoDataUrl) {
+          if (oldPhotoId) await dbDeletePhoto(oldPhotoId);
+          const newId = 'photo_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+          await dbSavePhoto(newId, pendingPhotoDataUrl);
+          return newId;
+        }
+      } catch (e) {
+        alert('Προειδοποίηση: Δεν ήταν δυνατή η αποθήκευση της φωτογραφίας.');
+      }
+      return oldPhotoId || null;
+    }
+
+    function photoBadgeHTML(photoId, titleText) {
+      if (!photoId) return '';
+      return `<button onclick="viewPhoto('${photoId}', this.getAttribute('data-title'))" data-title="${escapeAttr(titleText)}" class="mt-1.5 text-xs bg-indigo-50 text-indigo-950 border border-indigo-300 px-2 py-0.5 rounded-lg font-extrabold inline-flex items-center gap-1 hover:bg-indigo-100 active:scale-95 transition"><span>📷 Παραστατικό</span></button>`;
+    }
+
+    async function viewPhoto(photoId, titleText) {
+      const dataUrl = await dbGetPhoto(photoId);
+      if (!dataUrl) {
+        alert('Η φωτογραφία δεν βρέθηκε στη μνήμη της συσκευής.');
+        return;
+      }
+      currentViewedPhotoUrl = dataUrl;
+      currentViewedPhotoName = `${(titleText || 'parastatiko').replace(/[^a-zA-Z0-9α-ωΑ-Ωάέήίόύώ_-]/g, '_')}.jpg`;
+      document.getElementById('photoViewerTitle').textContent = titleText || 'Παραστατικό';
+      document.getElementById('photoViewerImg').src = dataUrl;
+      document.getElementById('photoViewerModal').classList.remove('hidden');
+    }
+
+    function closePhotoViewer() {
+      document.getElementById('photoViewerModal').classList.add('hidden');
+      document.getElementById('photoViewerImg').src = '';
+    }
+
+    function downloadViewedPhoto() {
+      if (!currentViewedPhotoUrl) return;
+      const a = document.createElement('a');
+      a.href = currentViewedPhotoUrl;
+      a.download = currentViewedPhotoName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // --- 3. BACKUP & ΕΠΑΝΑΦΟΡΑ ---
+    async function exportFullBackup() {
+      document.getElementById('overflowMenu').classList.add('hidden');
+      try {
+        const allPhotos = await dbGetAllPhotos();
+        const backupObj = {
+          app: 'myOliveOil',
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          data: { currentSeason, fields, tasks, purchases, milling, sales, buyers, subsidies },
+          photos: allPhotos
+        };
+        const jsonStr = JSON.stringify(backupObj);
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const d = new Date();
+        const dateTag = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        a.href = url;
+        a.download = `myOliveOil_Backup_${dateTag}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        alert(`✅ Δημιουργήθηκε πλήρες Backup!\nΠεριλαμβάνει όλα τα δεδομένα και ${allPhotos.length} φωτογραφίες.\nΑποθηκεύστε το στο Google Drive ή στον υπολογιστή σας.`);
+      } catch (err) {
+        alert('❌ Σφάλμα Backup: ' + err.message);
+      }
+    }
+
+    function triggerRestoreBackup() {
+      document.getElementById('overflowMenu').classList.add('hidden');
+      document.getElementById('restoreBackupInput').click();
+    }
+
+    async function handleRestoreBackupFile(event) {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || parsed.app !== 'myOliveOil' || !parsed.data) {
+          alert('❌ Το αρχείο δεν είναι έγκυρο Backup της εφαρμογής myOliveOil.');
+          return;
+        }
+        const photosCount = Array.isArray(parsed.photos) ? parsed.photos.length : 0;
+        const dateStr = formatDate((parsed.exportedAt || '').split('T')[0]);
+        if (!confirm(`Βρέθηκε Backup${dateStr ? ' (' + dateStr + ')' : ''} με ${photosCount} φωτογραφίες.\n\nΗ επαναφορά θα αντικαταστήσει τα τρέχοντα δεδομένα. Θέλετε να συνεχίσετε;`)) {
+          return;
+        }
+        const d = parsed.data;
+        currentSeason = d.currentSeason || '2026-2027';
+        fields = Array.isArray(d.fields) ? d.fields : [];
+        tasks = Array.isArray(d.tasks) ? d.tasks : [];
+        purchases = Array.isArray(d.purchases) ? d.purchases : [];
+        milling = Array.isArray(d.milling) ? d.milling : [];
+        sales = Array.isArray(d.sales) ? d.sales : [];
+        buyers = Array.isArray(d.buyers) ? d.buyers : [];
+        subsidies = Array.isArray(d.subsidies) ? d.subsidies : [];
+
+        localStorage.setItem('myOliveOil_currentSeason', currentSeason);
+        localStorage.setItem('myOliveOil_fields', JSON.stringify(fields));
+        localStorage.setItem('myOliveOil_tasks', JSON.stringify(tasks));
+        localStorage.setItem('myOliveOil_purchases', JSON.stringify(purchases));
+        localStorage.setItem('myOliveOil_milling', JSON.stringify(milling));
+        localStorage.setItem('myOliveOil_sales', JSON.stringify(sales));
+        localStorage.setItem('myOliveOil_buyers', JSON.stringify(buyers));
+        localStorage.setItem('myOliveOil_subsidies', JSON.stringify(subsidies));
+
+        await dbClearAndPutPhotos(parsed.photos || []);
+
+        updateSeasonUI();
+        renderFields();
+        renderTasks();
+        renderPurchases();
+        renderMilling();
+        renderSales();
+        renderBuyers();
+        renderSubsidies();
+        updateProductionAndTank();
+        updateFinancialSummary();
+        renderSeasonsTable();
+        populateWeatherFieldSelect();
+        if (mainMap) updateMainMapMarkers();
+
+        alert(`✅ Η επαναφορά ολοκληρώθηκε με επιτυχία!\n(${fields.length} χωράφια, ${milling.length} αλέσματα, ${sales.length} πωλήσεις, ${photosCount} παραστατικά)`);
+      } catch (err) {
+        alert('❌ Σφάλμα ανάγνωσης αρχείου Backup: ' + err.message);
+      }
+    }
+
+    // --- 4. ΚΕΝΤΡΙΚΑ ΔΕΔΟΜΕΝΑ ---
     let currentSeason = localStorage.getItem('myOliveOil_currentSeason') || '2026-2027';
     const availableSeasons = ['2021-2022', '2022-2023', '2023-2024', '2024-2025', '2025-2026', '2026-2027', '2027-2028', '2028-2029'];
 
@@ -787,11 +1326,18 @@
     let purchases = JSON.parse(localStorage.getItem('myOliveOil_purchases')) || [];
     let milling = JSON.parse(localStorage.getItem('myOliveOil_milling')) || [];
     let sales = JSON.parse(localStorage.getItem('myOliveOil_sales')) || [];
+    let buyers = JSON.parse(localStorage.getItem('myOliveOil_buyers')) || [];
+    let subsidies = JSON.parse(localStorage.getItem('myOliveOil_subsidies')) || [];
 
     let currentMainTab = 'home';
     let currentOilSubTab = 'milling';
-    let editingFieldIndex = -1, editingTaskIndex = -1, editingPurchaseIndex = -1, editingMillingIndex = -1, editingSaleIndex = -1;
+    let currentBuyerFilter = 'ALL';
+
+    let editingFieldIndex = -1, editingTaskIndex = -1, editingPurchaseIndex = -1, editingMillingIndex = -1, editingSaleIndex = -1, editingBuyerIndex = -1, editingSubsidyIndex = -1;
     let currentIrrigationChoice = true;
+    let currentSaleBuyerType = 'Έμπορος';
+    let currentBuyerFormType = 'Έμπορος';
+    let returnToSaleAfterBuyerSave = false;
     let currentWeatherData = null;
 
     function updateSeasonUI() {
@@ -804,13 +1350,15 @@
     function savePurchasesToStorage() { localStorage.setItem('myOliveOil_purchases', JSON.stringify(purchases)); renderPurchases(); updateFinancialSummary(); renderSeasonsTable(); }
     function saveMillingToStorage() { localStorage.setItem('myOliveOil_milling', JSON.stringify(milling)); renderMilling(); updateProductionAndTank(); updateFinancialSummary(); renderSeasonsTable(); }
     function saveSalesToStorage() { localStorage.setItem('myOliveOil_sales', JSON.stringify(sales)); renderSales(); updateProductionAndTank(); updateFinancialSummary(); renderSeasonsTable(); }
+    function saveBuyersToStorage() { localStorage.setItem('myOliveOil_buyers', JSON.stringify(buyers)); renderBuyers(); }
+    function saveSubsidiesToStorage() { localStorage.setItem('myOliveOil_subsidies', JSON.stringify(subsidies)); renderSubsidies(); updateFinancialSummary(); renderSeasonsTable(); }
 
     function openSeasonModal() {
       const container = document.getElementById('seasonOptionsList');
       container.innerHTML = availableSeasons.map(s => `
-        <button onclick="selectSeason('${s}')" class="w-full py-2 px-3 rounded-xl text-xs font-bold flex justify-between items-center transition ${s === currentSeason ? 'bg-[#2d5a27] text-white shadow-sm' : 'hover:bg-gray-100 text-gray-800'}">
+        <button onclick="selectSeason('${s}')" class="w-full py-2.5 px-3 rounded-xl text-sm font-extrabold flex justify-between items-center transition ${s === currentSeason ? 'bg-[#2d5a27] text-white shadow-sm' : 'hover:bg-gray-100 text-gray-900'}">
           <span>Χρονιά ${s}</span>
-          ${s === currentSeason ? '<span class="material-symbols-outlined text-sm">check</span>' : ''}
+          ${s === currentSeason ? '<span class="material-symbols-outlined text-base">check</span>' : ''}
         </button>
       `).join('');
       document.getElementById('seasonModal').classList.remove('hidden');
@@ -818,32 +1366,34 @@
     function closeSeasonModal() { document.getElementById('seasonModal').classList.add('hidden'); }
     function selectSeason(season) {
       currentSeason = season; localStorage.setItem('myOliveOil_currentSeason', currentSeason);
-      updateSeasonUI(); closeSeasonModal(); renderTasks(); renderPurchases(); renderMilling(); renderSales(); updateProductionAndTank(); updateFinancialSummary(); renderSeasonsTable();
+      updateSeasonUI(); closeSeasonModal(); renderTasks(); renderPurchases(); renderMilling(); renderSales(); renderSubsidies(); updateProductionAndTank(); updateFinancialSummary(); renderSeasonsTable();
     }
 
     function getSeasonTasks() { return tasks.filter(t => (t.season || '2026-2027') === currentSeason); }
     function getSeasonPurchases() { return purchases.filter(p => (p.season || '2026-2027') === currentSeason); }
     function getSeasonMilling() { return milling.filter(m => (m.season || '2026-2027') === currentSeason); }
     function getSeasonSales() { return sales.filter(s => (s.season || '2026-2027') === currentSeason); }
+    function getSeasonSubsidies() { return subsidies.filter(sub => (sub.season || '2026-2027') === currentSeason); }
 
+    // --- ΕΡΓΑΣΙΕΣ ---
     function renderTasks() {
       const container = document.getElementById('tasksList');
       const seasonTasks = getSeasonTasks();
       document.getElementById('tasksCountBadge').textContent = seasonTasks.length;
       if (seasonTasks.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-gray-200 shadow-xs"><p class="text-xs font-bold text-gray-700">Δεν υπάρχουν εργασίες για ${currentSeason}</p></div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-gray-300 shadow-xs"><p class="text-sm font-extrabold text-gray-800">Δεν υπάρχουν εργασίες για ${currentSeason}</p></div>`;
         return;
       }
       container.innerHTML = seasonTasks.map((t) => {
         const idx = tasks.indexOf(t);
-        return `<div class="bg-white p-3 rounded-2xl shadow-xs border border-gray-200 flex justify-between items-center text-xs"><div><div class="font-bold text-gray-900">${t.type} <span class="text-green-800 bg-green-50 px-1.5 py-0.5 rounded-md border border-green-200">📍 ${t.fieldName}</span></div><div class="text-gray-500 mt-1 font-medium">📅 ${formatDate(t.date)} ${t.notes ? '• ' + t.notes : ''}</div></div><div class="flex items-center gap-1"><div class="font-black text-red-600 mr-2">${t.cost > 0 ? t.cost.toFixed(2).replace('.', ',') + '€' : '0€'}</div><button onclick="editTask(${idx})" class="text-gray-400 hover:text-green-700 p-1"><span class="material-symbols-outlined text-base">edit</span></button><button onclick="deleteTask(${idx})" class="text-gray-300 hover:text-red-600 p-1"><span class="material-symbols-outlined text-base">delete</span></button></div></div>`;
+        return `<div class="bg-white p-3.5 rounded-2xl shadow-xs border border-gray-300 flex justify-between items-center text-sm"><div><div class="font-extrabold text-gray-950">${t.type} <span class="text-xs text-green-900 bg-green-50 px-2 py-0.5 rounded-md border border-green-300 font-bold">📍 ${t.fieldName}</span></div><div class="text-xs text-gray-700 mt-1 font-bold">📅 ${formatDate(t.date)} ${t.notes ? '• ' + t.notes : ''}</div>${photoBadgeHTML(t.photoId, t.type + ' (' + formatDate(t.date) + ')')}</div><div class="flex items-center gap-1"><div class="font-black text-red-700 mr-2">${t.cost > 0 ? t.cost.toFixed(2).replace('.', ',') + '€' : '0€'}</div><button onclick="editTask(${idx})" class="text-gray-600 hover:text-green-800 p-1"><span class="material-symbols-outlined text-lg">edit</span></button><button onclick="deleteTask(${idx})" class="text-gray-400 hover:text-red-700 p-1"><span class="material-symbols-outlined text-lg">delete</span></button></div></div>`;
       }).join('');
     }
-
     function openAddTaskModal() {
       editingTaskIndex = -1; document.getElementById('modalTaskTitle').firstElementChild.nextElementSibling.textContent = 'Καταγραφή Εργασίας';
       populateFieldSelectOptions('inputTaskField'); document.getElementById('inputTaskDate').valueAsDate = new Date();
       document.getElementById('inputTaskCost').value = ''; document.getElementById('inputTaskNotes').value = '';
+      setupModalPhotoUI('task', null);
       document.getElementById('addTaskModal').classList.remove('hidden');
     }
     function editTask(idx) {
@@ -852,19 +1402,28 @@
       populateFieldSelectOptions('inputTaskField'); document.getElementById('inputTaskType').value = t.type;
       document.getElementById('inputTaskField').value = t.fieldName; document.getElementById('inputTaskDate').value = t.date;
       document.getElementById('inputTaskCost').value = t.cost || ''; document.getElementById('inputTaskNotes').value = t.notes || '';
+      setupModalPhotoUI('task', t.photoId);
       document.getElementById('addTaskModal').classList.remove('hidden');
     }
     function closeAddTaskModal() { document.getElementById('addTaskModal').classList.add('hidden'); }
-    function saveTask() {
+    async function saveTask() {
       const type = document.getElementById('inputTaskType').value, fieldName = document.getElementById('inputTaskField').value || 'Γενικό';
       const date = document.getElementById('inputTaskDate').value || new Date().toISOString().split('T')[0];
       const cost = parseFloat(document.getElementById('inputTaskCost').value) || 0, notes = document.getElementById('inputTaskNotes').value.trim();
-      const data = { type, fieldName, date, cost, notes, season: currentSeason };
+      const oldPhotoId = editingTaskIndex === -1 ? null : tasks[editingTaskIndex].photoId;
+      const photoId = await commitPendingPhoto(oldPhotoId);
+      const data = { type, fieldName, date, cost, notes, photoId, season: currentSeason };
       if (editingTaskIndex === -1) tasks.unshift(data); else { data.season = tasks[editingTaskIndex].season || currentSeason; tasks[editingTaskIndex] = data; }
       saveTasksToStorage(); closeAddTaskModal();
     }
-    function deleteTask(idx) { if (confirm('Διαγραφή εργασίας;')) { tasks.splice(idx, 1); saveTasksToStorage(); } }
+    function deleteTask(idx) {
+      if (confirm('Διαγραφή εργασίας;')) {
+        if (tasks[idx].photoId) dbDeletePhoto(tasks[idx].photoId);
+        tasks.splice(idx, 1); saveTasksToStorage();
+      }
+    }
 
+    // --- ΕΞΟΔΑ ---
     function renderPurchases() {
       const container = document.getElementById('purchasesList');
       const seasonP = getSeasonPurchases();
@@ -872,19 +1431,19 @@
       const total = seasonP.reduce((acc, p) => acc + (parseFloat(p.cost) || 0), 0);
       document.getElementById('expensesTabTotal').textContent = `${total.toFixed(2).replace('.', ',')} €`;
       if (seasonP.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-gray-200 shadow-xs"><p class="text-xs font-bold text-gray-700">Δεν υπάρχουν έξοδα για ${currentSeason}</p></div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-gray-300 shadow-xs"><p class="text-sm font-extrabold text-gray-800">Δεν υπάρχουν έξοδα για ${currentSeason}</p></div>`;
         return;
       }
       container.innerHTML = seasonP.map((p) => {
         const idx = purchases.indexOf(p);
-        return `<div class="bg-white p-3 rounded-2xl shadow-xs border border-gray-200 flex justify-between items-center text-xs"><div><div class="font-bold text-gray-900">${p.title} <span class="text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded-md border border-amber-200">${p.category}</span></div><div class="text-gray-500 mt-1 font-medium">📅 ${formatDate(p.date)} ${p.notes ? '• ' + p.notes : ''}</div></div><div class="flex items-center gap-1"><div class="font-black text-red-600 mr-2">${p.cost.toFixed(2).replace('.', ',')}€</div><button onclick="editPurchase(${idx})" class="text-gray-400 hover:text-amber-700 p-1"><span class="material-symbols-outlined text-base">edit</span></button><button onclick="deletePurchase(${idx})" class="text-gray-300 hover:text-red-600 p-1"><span class="material-symbols-outlined text-base">delete</span></button></div></div>`;
+        return `<div class="bg-white p-3.5 rounded-2xl shadow-xs border border-gray-300 flex justify-between items-center text-sm"><div><div class="font-extrabold text-gray-950">${p.title} <span class="text-xs text-amber-900 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-300 font-bold">${p.category}</span></div><div class="text-xs text-gray-700 mt-1 font-bold">📅 ${formatDate(p.date)} ${p.notes ? '• ' + p.notes : ''}</div>${photoBadgeHTML(p.photoId, p.title)}</div><div class="flex items-center gap-1"><div class="font-black text-red-700 mr-2">${p.cost.toFixed(2).replace('.', ',')}€</div><button onclick="editPurchase(${idx})" class="text-gray-600 hover:text-amber-800 p-1"><span class="material-symbols-outlined text-lg">edit</span></button><button onclick="deletePurchase(${idx})" class="text-gray-400 hover:text-red-700 p-1"><span class="material-symbols-outlined text-lg">delete</span></button></div></div>`;
       }).join('');
     }
-
     function openAddPurchaseModal() {
       editingPurchaseIndex = -1; document.getElementById('modalPurchaseTitle').firstElementChild.nextElementSibling.textContent = 'Καταχώριση Εξόδου';
       document.getElementById('inputPurchaseTitle').value = ''; document.getElementById('inputPurchaseDate').valueAsDate = new Date();
       document.getElementById('inputPurchaseCost').value = ''; document.getElementById('inputPurchaseNotes').value = '';
+      setupModalPhotoUI('purchase', null);
       document.getElementById('addPurchaseModal').classList.remove('hidden');
     }
     function editPurchase(idx) {
@@ -892,32 +1451,50 @@
       document.getElementById('modalPurchaseTitle').firstElementChild.nextElementSibling.textContent = 'Επεξεργασία Εξόδου';
       document.getElementById('inputPurchaseTitle').value = p.title; document.getElementById('inputPurchaseCategory').value = p.category;
       document.getElementById('inputPurchaseDate').value = p.date; document.getElementById('inputPurchaseCost').value = p.cost;
-      document.getElementById('inputPurchaseNotes').value = p.notes || ''; document.getElementById('addPurchaseModal').classList.remove('hidden');
+      document.getElementById('inputPurchaseNotes').value = p.notes || '';
+      setupModalPhotoUI('purchase', p.photoId);
+      document.getElementById('addPurchaseModal').classList.remove('hidden');
     }
     function closeAddPurchaseModal() { document.getElementById('addPurchaseModal').classList.add('hidden'); }
-    function savePurchase() {
+    async function savePurchase() {
       const title = document.getElementById('inputPurchaseTitle').value.trim(), category = document.getElementById('inputPurchaseCategory').value;
       const date = document.getElementById('inputPurchaseDate').value || new Date().toISOString().split('T')[0];
       const cost = parseFloat(document.getElementById('inputPurchaseCost').value) || 0, notes = document.getElementById('inputPurchaseNotes').value.trim();
       if (!title) { alert('Εισάγετε περιγραφή.'); return; }
-      const data = { title, category, date, cost, notes, season: currentSeason };
+      const oldPhotoId = editingPurchaseIndex === -1 ? null : purchases[editingPurchaseIndex].photoId;
+      const photoId = await commitPendingPhoto(oldPhotoId);
+      const data = { title, category, date, cost, notes, photoId, season: currentSeason };
       if (editingPurchaseIndex === -1) purchases.unshift(data); else { data.season = purchases[editingPurchaseIndex].season || currentSeason; purchases[editingPurchaseIndex] = data; }
       savePurchasesToStorage(); closeAddPurchaseModal();
     }
-    function deletePurchase(idx) { if (confirm('Διαγραφή εξόδου;')) { purchases.splice(idx, 1); savePurchasesToStorage(); } }
+    function deletePurchase(idx) {
+      if (confirm('Διαγραφή εξόδου;')) {
+        if (purchases[idx].photoId) dbDeletePhoto(purchases[idx].photoId);
+        purchases.splice(idx, 1); savePurchasesToStorage();
+      }
+    }
 
+    // --- ΛΑΔΙ: SUB-TABS ---
     function switchOilSubTab(subTab) {
       currentOilSubTab = subTab;
-      const btnMill = document.getElementById('tabSubMilling'), btnSales = document.getElementById('tabSubSales');
-      const viewMill = document.getElementById('subViewMilling'), viewSales = document.getElementById('subViewSales');
+      const btnMill = document.getElementById('tabSubMilling'), btnSales = document.getElementById('tabSubSales'), btnBuyers = document.getElementById('tabSubBuyers');
+      const viewMill = document.getElementById('subViewMilling'), viewSales = document.getElementById('subViewSales'), viewBuyers = document.getElementById('subViewBuyers');
+
+      btnMill.className = "py-2 rounded-lg text-gray-700 flex items-center justify-center gap-1 transition font-bold";
+      btnSales.className = "py-2 rounded-lg text-gray-700 flex items-center justify-center gap-1 transition font-bold";
+      btnBuyers.className = "py-2 rounded-lg text-gray-700 flex items-center justify-center gap-1 transition font-bold";
+      viewMill.classList.add('hidden'); viewSales.classList.add('hidden'); viewBuyers.classList.add('hidden');
+
       if (subTab === 'milling') {
-        btnMill.className = "flex-1 py-2 rounded-lg bg-white text-gray-900 shadow-sm flex items-center justify-center gap-1.5 transition font-bold";
-        btnSales.className = "flex-1 py-2 rounded-lg text-gray-600 flex items-center justify-center gap-1.5 transition font-semibold";
-        viewMill.classList.remove('hidden'); viewSales.classList.add('hidden');
+        btnMill.className = "py-2 rounded-lg bg-white text-gray-950 shadow-sm flex items-center justify-center gap-1 transition font-black";
+        viewMill.classList.remove('hidden');
+      } else if (subTab === 'sales') {
+        btnSales.className = "py-2 rounded-lg bg-white text-gray-950 shadow-sm flex items-center justify-center gap-1 transition font-black";
+        viewSales.classList.remove('hidden');
       } else {
-        btnSales.className = "flex-1 py-2 rounded-lg bg-white text-gray-900 shadow-sm flex items-center justify-center gap-1.5 transition font-bold";
-        btnMill.className = "flex-1 py-2 rounded-lg text-gray-600 flex items-center justify-center gap-1.5 transition font-semibold";
-        viewSales.classList.remove('hidden'); viewMill.classList.add('hidden');
+        btnBuyers.className = "py-2 rounded-lg bg-white text-gray-950 shadow-sm flex items-center justify-center gap-1 transition font-black";
+        viewBuyers.classList.remove('hidden');
+        renderBuyers();
       }
     }
 
@@ -925,27 +1502,14 @@
       const container = document.getElementById('millingList'), seasonM = getSeasonMilling();
       document.getElementById('millingCountBadge').textContent = seasonM.length;
       if (seasonM.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-gray-200 shadow-xs"><p class="text-xs font-bold text-gray-700">Δεν υπάρχουν αλέσματα για ${currentSeason}</p></div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-gray-300 shadow-xs"><p class="text-sm font-extrabold text-gray-800">Δεν υπάρχουν αλέσματα για ${currentSeason}</p></div>`;
         return;
       }
       container.innerHTML = seasonM.map((m) => {
         const idx = milling.indexOf(m);
         const rend = m.oilKg > 0 ? (m.olivesKg / m.oilKg).toFixed(1) : '0';
-        const rendPct = m.olivesKg > 0 ? ((m.oilKg / m.olivesKg) * 100).toFixed(1) : '0';
-        return `<div class="bg-white p-3 rounded-2xl shadow-xs border border-gray-200 flex justify-between items-center text-xs"><div><div class="font-bold text-gray-900">🫒 ${m.cleanOil.toFixed(1).replace('.', ',')} kg καθαρό <span class="text-green-800 bg-green-50 px-1.5 py-0.5 rounded-md border border-green-200">1:${rend} (${rendPct}%)</span></div><div class="text-gray-600 font-medium mt-1">🏭 ${m.millName} • 📍 ${m.fieldName}</div><div class="text-gray-400 mt-0.5 font-medium">📅 ${formatDate(m.date)} • Καρπός: ${m.olivesKg}kg • Δικ.: ${m.feeKg}kg</div></div><div class="flex items-center gap-1"><button onclick="editMilling(${idx})" class="text-gray-400 hover:text-green-700 p-1"><span class="material-symbols-outlined text-base">edit</span></button><button onclick="deleteMilling(${idx})" class="text-gray-300 hover:text-red-600 p-1"><span class="material-symbols-outlined text-base">delete</span></button></div></div>`;
-      }).join('');
-    }
-
-    function renderSales() {
-      const container = document.getElementById('salesList'), seasonS = getSeasonSales();
-      document.getElementById('salesCountBadge').textContent = seasonS.length;
-      if (seasonS.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-gray-200 shadow-xs"><p class="text-xs font-bold text-gray-700">Δεν υπάρχουν πωλήσεις για ${currentSeason}</p></div>`;
-        return;
-      }
-      container.innerHTML = seasonS.map((s) => {
-        const idx = sales.indexOf(s);
-        return `<div class="bg-white p-3 rounded-2xl shadow-xs border border-gray-200 flex justify-between items-center text-xs"><div><div class="font-bold text-gray-900">👤 ${s.buyer} <span class="text-green-800 bg-green-50 px-1.5 py-0.5 rounded-md border border-green-200">${s.kg} kg</span></div><div class="text-gray-500 font-medium mt-1">📅 ${formatDate(s.date)} • 🏷️ ${s.price.toFixed(2).replace('.', ',')} €/kg</div></div><div class="flex items-center gap-1"><div class="font-black text-green-700 mr-2">${s.totalEur.toFixed(2).replace('.', ',')}€</div><button onclick="editSale(${idx})" class="text-gray-400 hover:text-green-700 p-1"><span class="material-symbols-outlined text-base">edit</span></button><button onclick="deleteSale(${idx})" class="text-gray-300 hover:text-red-600 p-1"><span class="material-symbols-outlined text-base">delete</span></button></div></div>`;
+        const rendPct = m.oilKg > 0 ? ((m.oilKg / m.olivesKg) * 100).toFixed(1) : '0';
+        return `<div class="bg-white p-3.5 rounded-2xl shadow-xs border border-gray-300 flex justify-between items-center text-sm"><div><div class="font-black text-gray-950">🫒 ${m.cleanOil.toFixed(1).replace('.', ',')} kg καθαρό <span class="text-xs text-green-900 bg-green-50 px-2 py-0.5 rounded-md border border-green-300 font-bold">1:${rend} (${rendPct}%)</span></div><div class="text-xs text-gray-800 font-bold mt-1">🏭 ${m.millName} • 📍 ${m.fieldName}</div><div class="text-xs text-gray-700 mt-0.5 font-bold">📅 ${formatDate(m.date)} • Καρπός: ${m.olivesKg}kg • Δικ.: ${m.feeKg}kg</div>${photoBadgeHTML(m.photoId, m.millName + ' (' + formatDate(m.date) + ')')}</div><div class="flex items-center gap-1"><button onclick="editMilling(${idx})" class="text-gray-600 hover:text-green-800 p-1"><span class="material-symbols-outlined text-lg">edit</span></button><button onclick="deleteMilling(${idx})" class="text-gray-400 hover:text-red-700 p-1"><span class="material-symbols-outlined text-lg">delete</span></button></div></div>`;
       }).join('');
     }
 
@@ -954,7 +1518,9 @@
       populateFieldSelectOptions('inputMillField'); document.getElementById('inputMillName').value = 'Κεντρικό Ελαιοτριβείο';
       document.getElementById('inputMillDate').valueAsDate = new Date(); document.getElementById('inputMillOlives').value = '';
       document.getElementById('inputMillOil').value = ''; document.getElementById('inputMillFee').value = '';
-      updateMillingModalPreview(); document.getElementById('addMillingModal').classList.remove('hidden');
+      updateMillingModalPreview();
+      setupModalPhotoUI('milling', null);
+      document.getElementById('addMillingModal').classList.remove('hidden');
     }
     function editMilling(idx) {
       editingMillingIndex = idx; const m = milling[idx];
@@ -962,7 +1528,9 @@
       populateFieldSelectOptions('inputMillField'); document.getElementById('inputMillName').value = m.millName;
       document.getElementById('inputMillField').value = m.fieldName; document.getElementById('inputMillDate').value = m.date;
       document.getElementById('inputMillOlives').value = m.olivesKg; document.getElementById('inputMillOil').value = m.oilKg;
-      document.getElementById('inputMillFee').value = m.feeKg; updateMillingModalPreview(); document.getElementById('addMillingModal').classList.remove('hidden');
+      document.getElementById('inputMillFee').value = m.feeKg; updateMillingModalPreview();
+      setupModalPhotoUI('milling', m.photoId);
+      document.getElementById('addMillingModal').classList.remove('hidden');
     }
     function closeAddMillingModal() { document.getElementById('addMillingModal').classList.add('hidden'); }
     function updateMillingModalPreview() {
@@ -972,47 +1540,340 @@
       document.getElementById('millRendementPreview').textContent = `1 : ${rend} (${rendPct}%)`;
     }
     ['inputMillOlives', 'inputMillOil', 'inputMillFee'].forEach(id => document.getElementById(id).addEventListener('input', updateMillingModalPreview));
-    function saveMilling() {
+    async function saveMilling() {
       const millName = document.getElementById('inputMillName').value.trim() || 'Ελαιοτριβείο', fieldName = document.getElementById('inputMillField').value || 'Γενικό';
       const date = document.getElementById('inputMillDate').value || new Date().toISOString().split('T')[0];
       const olivesKg = parseFloat(document.getElementById('inputMillOlives').value) || 0, oilKg = parseFloat(document.getElementById('inputMillOil').value) || 0, feeKg = parseFloat(document.getElementById('inputMillFee').value) || 0;
       const cleanOil = Math.max(0, oilKg - feeKg);
       if (olivesKg <= 0 || oilKg <= 0) { alert('Εισάγετε έγκυρα κιλά.'); return; }
-      const data = { millName, fieldName, date, olivesKg, oilKg, feeKg, cleanOil, season: currentSeason };
+      const oldPhotoId = editingMillingIndex === -1 ? null : milling[editingMillingIndex].photoId;
+      const photoId = await commitPendingPhoto(oldPhotoId);
+      const data = { millName, fieldName, date, olivesKg, oilKg, feeKg, cleanOil, photoId, season: currentSeason };
       if (editingMillingIndex === -1) milling.unshift(data); else { data.season = milling[editingMillingIndex].season || currentSeason; milling[editingMillingIndex] = data; }
       saveMillingToStorage(); closeAddMillingModal();
     }
-    function deleteMilling(idx) { if (confirm('Διαγραφή αλέσματος;')) { milling.splice(idx, 1); saveMillingToStorage(); } }
+    function deleteMilling(idx) {
+      if (confirm('Διαγραφή αλέσματος;')) {
+        if (milling[idx].photoId) dbDeletePhoto(milling[idx].photoId);
+        milling.splice(idx, 1); saveMillingToStorage();
+      }
+    }
+
+    // --- ΒΑΣΗ ΠΕΛΑΤΩΝ ---
+    function setBuyerFilter(filter) {
+      currentBuyerFilter = filter;
+      document.getElementById('filterBuyerAll').className = filter === 'ALL' ? "flex-1 py-1.5 rounded-xl bg-[#2d5a27] text-white shadow-xs" : "flex-1 py-1.5 rounded-xl bg-gray-100 text-gray-800 border border-gray-300";
+      document.getElementById('filterBuyerMerchant').className = filter === 'Έμπορος' ? "flex-1 py-1.5 rounded-xl bg-indigo-700 text-white shadow-xs" : "flex-1 py-1.5 rounded-xl bg-gray-100 text-gray-800 border border-gray-300";
+      document.getElementById('filterBuyerPrivate').className = filter === 'Ιδιώτης' ? "flex-1 py-1.5 rounded-xl bg-blue-700 text-white shadow-xs" : "flex-1 py-1.5 rounded-xl bg-gray-100 text-gray-800 border border-gray-300";
+      renderBuyers();
+    }
+
+    function renderBuyers() {
+      const container = document.getElementById('buyersList');
+      document.getElementById('buyersCountBadge').textContent = buyers.length;
+      const filtered = currentBuyerFilter === 'ALL' ? buyers : buyers.filter(b => b.type === currentBuyerFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-gray-300 shadow-xs"><p class="text-sm font-extrabold text-gray-800">Δεν υπάρχουν καταχωρημένοι πελάτες</p><p class="text-xs font-semibold text-gray-600 mt-1">Πατήστε + για να προσθέσετε έμπορο ή ιδιώτη.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(b => {
+        const idx = buyers.indexOf(b);
+        const badge = b.type === 'Έμπορος'
+          ? '<span class="text-xs px-2 py-0.5 rounded-md font-extrabold bg-indigo-50 text-indigo-900 border border-indigo-300">🏢 Έμπορος</span>'
+          : '<span class="text-xs px-2 py-0.5 rounded-md font-extrabold bg-blue-50 text-blue-900 border border-blue-300">👤 Ιδιώτης</span>';
+        return `
+          <div class="bg-white p-3.5 rounded-2xl shadow-xs border border-gray-300 flex justify-between items-center text-sm">
+            <div>
+              <div class="font-extrabold text-gray-950 flex items-center gap-1.5 flex-wrap">
+                <span>${b.name}</span>
+                ${badge}
+              </div>
+              <div class="text-xs text-gray-700 font-bold mt-1 flex items-center gap-2 flex-wrap">
+                ${b.phone ? `<a href="tel:${b.phone}" class="text-blue-800 underline">📞 ${b.phone}</a>` : ''}
+                ${b.notes ? `<span>💬 ${b.notes}</span>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="editBuyer(${idx})" class="text-gray-600 hover:text-blue-800 p-1"><span class="material-symbols-outlined text-lg">edit</span></button>
+              <button onclick="deleteBuyer(${idx})" class="text-gray-400 hover:text-red-700 p-1"><span class="material-symbols-outlined text-lg">delete</span></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setBuyerFormType(type) {
+      currentBuyerFormType = type;
+      const bM = document.getElementById('btnBuyerTypeMerchant'), bP = document.getElementById('btnBuyerTypePrivate');
+      if (type === 'Έμπορος') {
+        bM.className = "py-2.5 rounded-xl border-2 border-indigo-700 bg-indigo-50 text-indigo-950 font-extrabold text-xs flex items-center justify-center gap-1 transition";
+        bP.className = "py-2.5 rounded-xl border border-gray-300 text-gray-800 font-bold text-xs flex items-center justify-center gap-1 transition";
+      } else {
+        bP.className = "py-2.5 rounded-xl border-2 border-blue-700 bg-blue-50 text-blue-950 font-extrabold text-xs flex items-center justify-center gap-1 transition";
+        bM.className = "py-2.5 rounded-xl border border-gray-300 text-gray-800 font-bold text-xs flex items-center justify-center gap-1 transition";
+      }
+    }
+
+    function openAddBuyerModal(fromSale = false) {
+      editingBuyerIndex = -1;
+      returnToSaleAfterBuyerSave = fromSale;
+      document.getElementById('modalBuyerTitle').firstElementChild.nextElementSibling.textContent = 'Καταχώριση Πελάτη';
+      document.getElementById('inputBuyerName').value = '';
+      document.getElementById('inputBuyerPhone').value = '';
+      document.getElementById('inputBuyerNotes').value = '';
+      setBuyerFormType(fromSale ? currentSaleBuyerType : 'Έμπορος');
+      document.getElementById('addBuyerModal').classList.remove('hidden');
+    }
+
+    function editBuyer(idx) {
+      editingBuyerIndex = idx;
+      returnToSaleAfterBuyerSave = false;
+      const b = buyers[idx];
+      document.getElementById('modalBuyerTitle').firstElementChild.nextElementSibling.textContent = 'Επεξεργασία Πελάτη';
+      document.getElementById('inputBuyerName').value = b.name;
+      document.getElementById('inputBuyerPhone').value = b.phone || '';
+      document.getElementById('inputBuyerNotes').value = b.notes || '';
+      setBuyerFormType(b.type || 'Έμπορος');
+      document.getElementById('addBuyerModal').classList.remove('hidden');
+    }
+
+    function closeAddBuyerModal() { document.getElementById('addBuyerModal').classList.add('hidden'); }
+
+    function saveBuyer() {
+      const name = document.getElementById('inputBuyerName').value.trim();
+      const phone = document.getElementById('inputBuyerPhone').value.trim();
+      const notes = document.getElementById('inputBuyerNotes').value.trim();
+      const type = currentBuyerFormType;
+      if (!name) { alert('Εισάγετε όνομα ή επωνυμία.'); return; }
+
+      const data = { name, type, phone, notes };
+      if (editingBuyerIndex === -1) buyers.unshift(data);
+      else buyers[editingBuyerIndex] = data;
+
+      saveBuyersToStorage();
+      closeAddBuyerModal();
+
+      if (returnToSaleAfterBuyerSave) {
+        setSaleBuyerCategory(type, name);
+        returnToSaleAfterBuyerSave = false;
+      }
+    }
+
+    function deleteBuyer(idx) {
+      if (confirm('Διαγραφή πελάτη από τη βάση;')) {
+        buyers.splice(idx, 1);
+        saveBuyersToStorage();
+      }
+    }
+
+    // --- ΠΩΛΗΣΕΙΣ ---
+    function setSaleBuyerCategory(type, preselectName = null) {
+      currentSaleBuyerType = type;
+      const bM = document.getElementById('btnSaleTypeMerchant'), bP = document.getElementById('btnSaleTypePrivate');
+      if (type === 'Έμπορος') {
+        bM.className = "py-2 rounded-xl border-2 border-indigo-700 bg-indigo-50 text-indigo-950 font-extrabold text-xs flex items-center justify-center gap-1 transition";
+        bP.className = "py-2 rounded-xl border border-gray-300 text-gray-800 font-bold text-xs flex items-center justify-center gap-1 transition";
+      } else {
+        bP.className = "py-2 rounded-xl border-2 border-blue-700 bg-blue-50 text-blue-950 font-extrabold text-xs flex items-center justify-center gap-1 transition";
+        bM.className = "py-2 rounded-xl border border-gray-300 text-gray-800 font-bold text-xs flex items-center justify-center gap-1 transition";
+      }
+      populateSaleBuyerSelect(type, preselectName);
+    }
+
+    function populateSaleBuyerSelect(type, preselectName = null) {
+      const sel = document.getElementById('inputSaleBuyerSelect');
+      sel.innerHTML = '';
+      const filteredBuyers = buyers.filter(b => b.type === type);
+
+      if (filteredBuyers.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = `-- Κανένας ${type.toLowerCase()} (πατήστε + Νέος) --`;
+        sel.appendChild(opt);
+      } else {
+        filteredBuyers.forEach(b => {
+          const opt = document.createElement('option');
+          opt.value = b.name;
+          opt.textContent = b.name + (b.phone ? ` (${b.phone})` : '');
+          sel.appendChild(opt);
+        });
+      }
+
+      if (preselectName) {
+        const exists = Array.from(sel.options).some(o => o.value === preselectName);
+        if (!exists) {
+          const opt = document.createElement('option');
+          opt.value = preselectName;
+          opt.textContent = preselectName;
+          sel.appendChild(opt);
+        }
+        sel.value = preselectName;
+      }
+    }
+
+    function openNewBuyerFromSale() {
+      openAddBuyerModal(true);
+    }
+
+    function renderSales() {
+      const container = document.getElementById('salesList'), seasonS = getSeasonSales();
+      document.getElementById('salesCountBadge').textContent = seasonS.length;
+      if (seasonS.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-gray-300 shadow-xs"><p class="text-sm font-extrabold text-gray-800">Δεν υπάρχουν πωλήσεις για ${currentSeason}</p></div>`;
+        return;
+      }
+      container.innerHTML = seasonS.map((s) => {
+        const idx = sales.indexOf(s);
+        const bType = s.buyerType || 'Ιδιώτης';
+        const typeBadge = bType === 'Έμπορος'
+          ? '<span class="text-xs text-indigo-900 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-300 font-bold">🏢 Έμπορος</span>'
+          : '<span class="text-xs text-blue-900 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-300 font-bold">👤 Ιδιώτης</span>';
+        return `<div class="bg-white p-3.5 rounded-2xl shadow-xs border border-gray-300 flex justify-between items-center text-sm"><div><div class="font-black text-gray-950 flex items-center gap-1.5 flex-wrap"><span>${s.buyer}</span> ${typeBadge} <span class="text-xs text-green-900 bg-green-50 px-2 py-0.5 rounded-md border border-green-300 font-bold">${s.kg} kg</span></div><div class="text-xs text-gray-700 font-bold mt-1">📅 ${formatDate(s.date)} • 🏷️ ${s.price.toFixed(2).replace('.', ',')} €/kg</div>${photoBadgeHTML(s.photoId, 'Πώληση: ' + s.buyer)}</div><div class="flex items-center gap-1"><div class="font-black text-green-800 mr-2">${s.totalEur.toFixed(2).replace('.', ',')}€</div><button onclick="editSale(${idx})" class="text-gray-600 hover:text-green-800 p-1"><span class="material-symbols-outlined text-lg">edit</span></button><button onclick="deleteSale(${idx})" class="text-gray-400 hover:text-red-700 p-1"><span class="material-symbols-outlined text-lg">delete</span></button></div></div>`;
+      }).join('');
+    }
 
     function openAddSaleModal() {
-      editingSaleIndex = -1; document.getElementById('modalSaleTitle').firstElementChild.nextElementSibling.textContent = 'Καταγραφή Πώλησης';
-      document.getElementById('inputSaleBuyer').value = ''; document.getElementById('inputSaleKg').value = '';
-      document.getElementById('inputSalePrice').value = '7.00'; document.getElementById('inputSaleDate').valueAsDate = new Date();
-      updateSaleModalPreview(); document.getElementById('addSaleModal').classList.remove('hidden');
+      editingSaleIndex = -1;
+      document.getElementById('modalSaleTitle').firstElementChild.nextElementSibling.textContent = 'Καταγραφή Πώλησης';
+      document.getElementById('inputSaleKg').value = '';
+      document.getElementById('inputSalePrice').value = '7.00';
+      document.getElementById('inputSaleDate').valueAsDate = new Date();
+      setSaleBuyerCategory('Έμπορος');
+      updateSaleModalPreview();
+      setupModalPhotoUI('sale', null);
+      document.getElementById('addSaleModal').classList.remove('hidden');
     }
+
     function editSale(idx) {
-      editingSaleIndex = idx; const s = sales[idx];
+      editingSaleIndex = idx;
+      const s = sales[idx];
       document.getElementById('modalSaleTitle').firstElementChild.nextElementSibling.textContent = 'Επεξεργασία Πώλησης';
-      document.getElementById('inputSaleBuyer').value = s.buyer; document.getElementById('inputSaleKg').value = s.kg;
-      document.getElementById('inputSalePrice').value = s.price; document.getElementById('inputSaleDate').value = s.date;
-      updateSaleModalPreview(); document.getElementById('addSaleModal').classList.remove('hidden');
+      document.getElementById('inputSaleKg').value = s.kg;
+      document.getElementById('inputSalePrice').value = s.price;
+      document.getElementById('inputSaleDate').value = s.date;
+      setSaleBuyerCategory(s.buyerType || 'Ιδιώτης', s.buyer);
+      updateSaleModalPreview();
+      setupModalPhotoUI('sale', s.photoId);
+      document.getElementById('addSaleModal').classList.remove('hidden');
     }
+
     function closeAddSaleModal() { document.getElementById('addSaleModal').classList.add('hidden'); }
     function updateSaleModalPreview() {
       const kg = parseFloat(document.getElementById('inputSaleKg').value) || 0, price = parseFloat(document.getElementById('inputSalePrice').value) || 0;
       document.getElementById('saleTotalPreview').textContent = `${(kg * price).toFixed(2).replace('.', ',')} €`;
     }
     ['inputSaleKg', 'inputSalePrice'].forEach(id => document.getElementById(id).addEventListener('input', updateSaleModalPreview));
-    function saveSale() {
-      const buyer = document.getElementById('inputSaleBuyer').value.trim() || 'Αγοραστής', kg = parseFloat(document.getElementById('inputSaleKg').value) || 0, price = parseFloat(document.getElementById('inputSalePrice').value) || 0;
-      const date = document.getElementById('inputSaleDate').value || new Date().toISOString().split('T')[0], totalEur = kg * price;
-      if (kg <= 0 || price <= 0) { alert('Εισάγετε έγκυρα στοιχεία.'); return; }
-      const data = { buyer, kg, price, date, totalEur, season: currentSeason };
-      if (editingSaleIndex === -1) sales.unshift(data); else { data.season = sales[editingSaleIndex].season || currentSeason; sales[editingSaleIndex] = data; }
-      saveSalesToStorage(); closeAddSaleModal();
-    }
-    function deleteSale(idx) { if (confirm('Διαγραφή πώλησης;')) { sales.splice(idx, 1); saveSalesToStorage(); } }
 
+    async function saveSale() {
+      const buyer = document.getElementById('inputSaleBuyerSelect').value;
+      const kg = parseFloat(document.getElementById('inputSaleKg').value) || 0;
+      const price = parseFloat(document.getElementById('inputSalePrice').value) || 0;
+      const date = document.getElementById('inputSaleDate').value || new Date().toISOString().split('T')[0];
+      const totalEur = kg * price;
+
+      if (!buyer) { alert('Παρακαλώ επιλέξτε ή προσθέστε (+ Νέος Πελάτης) αγοραστή.'); return; }
+      if (kg <= 0 || price <= 0) { alert('Εισάγετε έγκυρα κιλά και τιμή.'); return; }
+
+      const oldPhotoId = editingSaleIndex === -1 ? null : sales[editingSaleIndex].photoId;
+      const photoId = await commitPendingPhoto(oldPhotoId);
+
+      const data = { buyer, buyerType: currentSaleBuyerType, kg, price, date, totalEur, photoId, season: currentSeason };
+      if (editingSaleIndex === -1) sales.unshift(data);
+      else { data.season = sales[editingSaleIndex].season || currentSeason; sales[editingSaleIndex] = data; }
+      saveSalesToStorage();
+      closeAddSaleModal();
+    }
+
+    function deleteSale(idx) {
+      if (confirm('Διαγραφή πώλησης;')) {
+        if (sales[idx].photoId) dbDeletePhoto(sales[idx].photoId);
+        sales.splice(idx, 1); saveSalesToStorage();
+      }
+    }
+
+    // --- ΕΠΙΔΟΤΗΣΕΙΣ ---
+    function renderSubsidies() {
+      const container = document.getElementById('subsidiesList');
+      const seasonSub = getSeasonSubsidies();
+      const totalSub = seasonSub.reduce((acc, s) => acc + (parseFloat(s.amount) || 0), 0);
+      document.getElementById('subsidiesSeasonTotal').textContent = `${totalSub.toFixed(2).replace('.', ',')} €`;
+
+      if (seasonSub.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-xl p-4 text-center border border-gray-300 text-xs font-bold text-gray-700">Δεν έχουν καταχωρηθεί επιδοτήσεις για το ${currentSeason}.</div>`;
+        return;
+      }
+
+      container.innerHTML = seasonSub.map(sub => {
+        const idx = subsidies.indexOf(sub);
+        return `
+          <div class="bg-white p-3 rounded-xl border border-gray-300 flex justify-between items-center text-sm shadow-xs">
+            <div>
+              <div class="font-extrabold text-gray-950">${sub.type}</div>
+              <div class="text-xs text-gray-700 font-bold mt-0.5">📅 ${formatDate(sub.date)} ${sub.notes ? '• ' + sub.notes : ''}</div>
+              ${photoBadgeHTML(sub.photoId, sub.type)}
+            </div>
+            <div class="flex items-center gap-1">
+              <div class="font-black text-emerald-800 mr-2">+${sub.amount.toFixed(2).replace('.', ',')}€</div>
+              <button onclick="editSubsidy(${idx})" class="text-gray-600 hover:text-emerald-800 p-1"><span class="material-symbols-outlined text-lg">edit</span></button>
+              <button onclick="deleteSubsidy(${idx})" class="text-gray-400 hover:text-red-700 p-1"><span class="material-symbols-outlined text-lg">delete</span></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAddSubsidyModal() {
+      editingSubsidyIndex = -1;
+      document.getElementById('modalSubsidyTitle').firstElementChild.nextElementSibling.textContent = 'Καταχώριση Επιδότησης';
+      document.getElementById('inputSubsidyAmount').value = '';
+      document.getElementById('inputSubsidyDate').valueAsDate = new Date();
+      document.getElementById('inputSubsidyNotes').value = '';
+      setupModalPhotoUI('subsidy', null);
+      document.getElementById('addSubsidyModal').classList.remove('hidden');
+    }
+
+    function editSubsidy(idx) {
+      editingSubsidyIndex = idx;
+      const sub = subsidies[idx];
+      document.getElementById('modalSubsidyTitle').firstElementChild.nextElementSibling.textContent = 'Επεξεργασία Επιδότησης';
+      document.getElementById('inputSubsidyType').value = sub.type;
+      document.getElementById('inputSubsidyAmount').value = sub.amount;
+      document.getElementById('inputSubsidyDate').value = sub.date;
+      document.getElementById('inputSubsidyNotes').value = sub.notes || '';
+      setupModalPhotoUI('subsidy', sub.photoId);
+      document.getElementById('addSubsidyModal').classList.remove('hidden');
+    }
+
+    function closeAddSubsidyModal() { document.getElementById('addSubsidyModal').classList.add('hidden'); }
+
+    async function saveSubsidy() {
+      const type = document.getElementById('inputSubsidyType').value;
+      const amount = parseFloat(document.getElementById('inputSubsidyAmount').value) || 0;
+      const date = document.getElementById('inputSubsidyDate').value || new Date().toISOString().split('T')[0];
+      const notes = document.getElementById('inputSubsidyNotes').value.trim();
+
+      if (amount <= 0) { alert('Παρακαλώ εισάγετε έγκυρο ποσό επιδότησης.'); return; }
+
+      const oldPhotoId = editingSubsidyIndex === -1 ? null : subsidies[editingSubsidyIndex].photoId;
+      const photoId = await commitPendingPhoto(oldPhotoId);
+
+      const data = { type, amount, date, notes, photoId, season: currentSeason };
+      if (editingSubsidyIndex === -1) subsidies.unshift(data);
+      else { data.season = subsidies[editingSubsidyIndex].season || currentSeason; subsidies[editingSubsidyIndex] = data; }
+      saveSubsidiesToStorage();
+      closeAddSubsidyModal();
+    }
+
+    function deleteSubsidy(idx) {
+      if (confirm('Διαγραφή αυτής της επιδότησης;')) {
+        if (subsidies[idx].photoId) dbDeletePhoto(subsidies[idx].photoId);
+        subsidies.splice(idx, 1); saveSubsidiesToStorage();
+      }
+    }
+
+    // --- ΥΠΟΛΟΓΙΣΜΟΙ ΠΑΡΑΓΩΓΗΣ & ΟΙΚΟΝΟΜΙΚΩΝ ---
     function updateProductionAndTank() {
       const sM = getSeasonMilling(), sS = getSeasonSales();
       const totalOlives = sM.reduce((acc, m) => acc + (parseFloat(m.olivesKg) || 0), 0);
@@ -1035,12 +1896,13 @@
     }
 
     function updateFinancialSummary() {
-      const sT = getSeasonTasks(), sP = getSeasonPurchases(), sS = getSeasonSales(), sM = getSeasonMilling();
+      const sT = getSeasonTasks(), sP = getSeasonPurchases(), sS = getSeasonSales(), sM = getSeasonMilling(), sSub = getSeasonSubsidies();
       const taskExpenses = sT.reduce((acc, t) => acc + (parseFloat(t.cost) || 0), 0);
       const purchaseExpenses = sP.reduce((acc, p) => acc + (parseFloat(p.cost) || 0), 0);
       const totalExpenses = taskExpenses + purchaseExpenses;
       const totalRevenue = sS.reduce((acc, sl) => acc + (parseFloat(sl.totalEur) || 0), 0);
-      const netProfit = totalRevenue - totalExpenses;
+      const totalSubsidies = sSub.reduce((acc, sb) => acc + (parseFloat(sb.amount) || 0), 0);
+      const netProfit = (totalRevenue + totalSubsidies) - totalExpenses;
       const rawOil = sM.reduce((acc, m) => acc + (parseFloat(m.oilKg) || 0), 0);
       const feeOil = sM.reduce((acc, m) => acc + (parseFloat(m.feeKg) || 0), 0);
       const totalCleanOil = Math.max(0, rawOil - feeOil);
@@ -1049,49 +1911,61 @@
 
       document.getElementById('homeTotalExpenses').textContent = `${totalExpenses.toFixed(2).replace('.', ',')} €`;
       document.getElementById('homeTotalRevenue').textContent = `${totalRevenue.toFixed(2).replace('.', ',')} €`;
+      document.getElementById('homeTotalSubsidies').textContent = `${totalSubsidies.toFixed(2).replace('.', ',')} €`;
+
       const profitEl = document.getElementById('homeNetProfit');
       profitEl.textContent = `${netProfit.toFixed(2).replace('.', ',')} €`;
-      profitEl.className = netProfit >= 0 ? "font-black text-gray-900 text-sm" : "font-black text-red-600 text-sm";
+      profitEl.className = netProfit >= 0 ? "font-black text-gray-950 text-base" : "font-black text-red-700 text-base";
       document.getElementById('homeCostPerKg').textContent = costPerKg.toFixed(2).replace('.', ',');
       document.getElementById('homeProfitPerKg').textContent = profitPerKg.toFixed(2).replace('.', ',');
     }
 
     function renderSeasonsTable() {
       const tbody = document.getElementById('seasonsTableBody');
-      let allOlives = 0, allRawOil = 0, allFee = 0, allCleanOil = 0, allRevenue = 0, allExpenses = 0;
+      let allOlives = 0, allRawOil = 0, allFee = 0, allCleanOil = 0, allRevenue = 0, allSubsidies = 0, allExpenses = 0;
       const rowsHtml = availableSeasons.map(seasonKey => {
         const sM = milling.filter(m => (m.season || '2026-2027') === seasonKey);
         const sS = sales.filter(s => (s.season || '2026-2027') === seasonKey);
         const sT = tasks.filter(t => (t.season || '2026-2027') === seasonKey);
         const sP = purchases.filter(p => (p.season || '2026-2027') === seasonKey);
+        const sSub = subsidies.filter(sb => (sb.season || '2026-2027') === seasonKey);
+
         const sOlives = sM.reduce((acc, m) => acc + (parseFloat(m.olivesKg) || 0), 0);
         const sRaw = sM.reduce((acc, m) => acc + (parseFloat(m.oilKg) || 0), 0);
         const sFee = sM.reduce((acc, m) => acc + (parseFloat(m.feeKg) || 0), 0);
         const sClean = Math.max(0, sRaw - sFee);
         const sSoldKg = sS.reduce((acc, s) => acc + (parseFloat(s.kg) || 0), 0);
         const sRev = sS.reduce((acc, s) => acc + (parseFloat(s.totalEur) || 0), 0);
+        const sSubs = sSub.reduce((acc, sb) => acc + (parseFloat(sb.amount) || 0), 0);
         const sExp = sT.reduce((acc, t) => acc + (parseFloat(t.cost) || 0), 0) + sP.reduce((acc, p) => acc + (parseFloat(p.cost) || 0), 0);
-        const sProfit = sRev - sExp;
+        const sProfit = (sRev + sSubs) - sExp;
         const sRendementPct = sOlives > 0 ? ((sRaw / sOlives) * 100).toFixed(1) + '%' : '0%';
-        allOlives += sOlives; allRawOil += sRaw; allFee += sFee; allCleanOil += sClean; allRevenue += sRev; allExpenses += sExp;
+
+        allOlives += sOlives; allRawOil += sRaw; allFee += sFee; allCleanOil += sClean; allRevenue += sRev; allSubsidies += sSubs; allExpenses += sExp;
         const isCurrent = seasonKey === currentSeason;
         const parts = seasonKey.split('-');
         const shortSeason = parts.length === 2 ? `${parts[0]}-${parts[1].slice(2)}` : seasonKey;
-        return `<tr class="${isCurrent ? 'bg-green-100 font-extrabold text-green-950' : 'hover:bg-gray-50 text-gray-800'}"><td class="py-2 px-1 text-left whitespace-nowrap">${isCurrent ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-green-700 mr-1"></span>' : ''}${shortSeason}</td><td class="py-2 px-1 text-right">${sOlives > 0 ? sOlives.toLocaleString('el-GR') : '0'}</td><td class="py-2 px-1 text-right font-semibold">${sRaw > 0 ? sRaw.toFixed(1).replace('.', ',') : '0,0'}</td><td class="py-2 px-1 text-right">${sRendementPct}</td><td class="py-2 px-1 text-right font-semibold text-blue-800">${sSoldKg > 0 ? sSoldKg.toFixed(1).replace('.', ',') : '0,0'}</td><td class="py-2 px-1 text-right text-green-800">${sRev > 0 ? sRev.toFixed(0) + '€' : '0€'}</td><td class="py-2 px-1 text-right text-red-600">${sExp > 0 ? sExp.toFixed(0) + '€' : '0€'}</td><td class="py-2 px-1.5 text-right font-black ${sProfit >= 0 ? 'text-gray-900' : 'text-red-600'}">${sProfit.toFixed(0)}€</td></tr>`;
+
+        return `<tr class="${isCurrent ? 'bg-green-100 font-black text-green-950' : 'hover:bg-gray-50 text-gray-900'}"><td class="py-2 px-1.5 text-left whitespace-nowrap">${isCurrent ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-green-800 mr-1"></span>' : ''}${shortSeason}</td><td class="py-2 px-1.5 text-right">${sOlives > 0 ? sOlives.toLocaleString('el-GR') : '0'}</td><td class="py-2 px-1.5 text-right font-bold">${sRaw > 0 ? sRaw.toFixed(1).replace('.', ',') : '0,0'}</td><td class="py-2 px-1.5 text-right">${sRendementPct}</td><td class="py-2 px-1.5 text-right font-bold text-blue-900">${sSoldKg > 0 ? sSoldKg.toFixed(1).replace('.', ',') : '0,0'}</td><td class="py-2 px-1.5 text-right text-green-900">${sRev > 0 ? sRev.toFixed(0) + '€' : '0€'}</td><td class="py-2 px-1.5 text-right text-emerald-800">${sSubs > 0 ? sSubs.toFixed(0) + '€' : '0€'}</td><td class="py-2 px-1.5 text-right text-red-700">${sExp > 0 ? sExp.toFixed(0) + '€' : '0€'}</td><td class="py-2 px-2 text-right font-black ${sProfit >= 0 ? 'text-gray-950' : 'text-red-700'}">${sProfit.toFixed(0)}€</td></tr>`;
       }).join('');
       tbody.innerHTML = rowsHtml;
-      const allProfit = allRevenue - allExpenses, allAvgRendement = allOlives > 0 ? ((allRawOil / allOlives) * 100).toFixed(2).replace('.', ',') : '0,00';
+
+      const allProfit = (allRevenue + allSubsidies) - allExpenses;
+      const allAvgRendement = allOlives > 0 ? ((allRawOil / allOlives) * 100).toFixed(2).replace('.', ',') : '0,00';
+
       document.getElementById('allYearsOil').textContent = `${allCleanOil.toFixed(1).replace('.', ',')} kg`;
       document.getElementById('allYearsOilDetails').textContent = `Λάδι: ${allRawOil.toFixed(0)} - Δικ: ${allFee.toFixed(0)}`;
       document.getElementById('allYearsRendement').textContent = `${allAvgRendement}%`;
       document.getElementById('allYearsOlivesDetails').textContent = `Καρπός: ${allOlives.toLocaleString('el-GR')} kg`;
-      document.getElementById('allYearsRevenue').textContent = `${allRevenue.toFixed(2).replace('.', ',')} €`;
-      document.getElementById('allYearsExpenses').textContent = `${allExpenses.toFixed(2).replace('.', ',')} €`;
+      document.getElementById('allYearsRevenue').textContent = `${allRevenue.toFixed(0)}€`;
+      document.getElementById('allYearsSubsidies').textContent = `${allSubsidies.toFixed(0)}€`;
+      document.getElementById('allYearsExpenses').textContent = `${allExpenses.toFixed(0)}€`;
       const allProfitEl = document.getElementById('allYearsProfit');
-      allProfitEl.textContent = `${allProfit.toFixed(2).replace('.', ',')} €`;
-      allProfitEl.className = allProfit >= 0 ? "font-black text-gray-900" : "font-black text-red-600";
+      allProfitEl.textContent = `${allProfit.toFixed(0)}€`;
+      allProfitEl.className = allProfit >= 0 ? "font-black text-gray-950 text-sm" : "font-black text-red-700 text-sm";
     }
 
+    // --- EXCEL EXPORTS ---
     function downloadCSV(csvContent, filename) {
       const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob), link = document.createElement("a");
@@ -1100,27 +1974,35 @@
     }
     function exportCurrentSeasonExcel() {
       document.getElementById('overflowMenu').classList.add('hidden');
-      const sM = getSeasonMilling(), sS = getSeasonSales();
+      const sM = getSeasonMilling(), sS = getSeasonSales(), sSub = getSeasonSubsidies(), sT = getSeasonTasks(), sP = getSeasonPurchases();
       let csv = `myOliveOil - ${currentSeason}\n\nΑΛΕΣΜΑΤΑ\nΗμερομηνία;Ελαιοτριβείο;Χωράφι;Καρπός;Λάδι;Δικαίωμα;Καθαρό\n`;
       sM.forEach(m => csv += `${formatDate(m.date)};${m.millName};${m.fieldName};${m.olivesKg};${m.oilKg};${m.feeKg};${m.cleanOil}\n`);
-      csv += `\nΠΩΛΗΣΕΙΣ\nΗμερομηνία;Αγοραστής;Κιλά;Τιμή;Σύνολο\n`;
-      sS.forEach(s => csv += `${formatDate(s.date)};${s.buyer};${s.kg};${s.price};${s.totalEur}\n`);
+      csv += `\nΠΩΛΗΣΕΙΣ\nΗμερομηνία;Κατηγορία;Αγοραστής;Κιλά;Τιμή;Σύνολο\n`;
+      sS.forEach(s => csv += `${formatDate(s.date)};${s.buyerType || 'Ιδιώτης'};${s.buyer};${s.kg};${s.price};${s.totalEur}\n`);
+      csv += `\nΕΠΙΔΟΤΗΣΕΙΣ\nΗμερομηνία;Είδος;Ποσό (€);Σημειώσεις\n`;
+      sSub.forEach(sb => csv += `${formatDate(sb.date)};${sb.type};${sb.amount};${sb.notes || ''}\n`);
+      csv += `\nΕΡΓΑΣΙΕΣ\nΗμερομηνία;Εργασία;Χωράφι;Κόστος (€);Σημειώσεις\n`;
+      sT.forEach(t => csv += `${formatDate(t.date)};${t.type};${t.fieldName};${t.cost};${t.notes || ''}\n`);
+      csv += `\nΕΞΟΔΑ & ΑΓΟΡΕΣ\nΗμερομηνία;Περιγραφή;Κατηγορία;Ποσό (€);Σημειώσεις\n`;
+      sP.forEach(p => csv += `${formatDate(p.date)};${p.title};${p.category};${p.cost};${p.notes || ''}\n`);
       downloadCSV(csv, `myOliveOil_${currentSeason}.csv`);
     }
     function exportAllYearsExcel() {
       document.getElementById('overflowMenu').classList.add('hidden');
-      let csv = `myOliveOil - Συνολικά\n\nΧρονιά;Καρπός;Λάδι;Απόδοση;Πώληση;Έσοδα;Έξοδα;Κέρδος\n`;
+      let csv = `myOliveOil - Συνολικά\n\nΧρονιά;Καρπός;Λάδι;Απόδοση;Πώληση (kg);Έσοδα Πωλήσεων;Επιδότηση;Έξοδα;Κέρδος\n`;
       availableSeasons.forEach(seasonKey => {
         const sM = milling.filter(m => (m.season || '2026-2027') === seasonKey);
         const sS = sales.filter(s => (s.season || '2026-2027') === seasonKey);
         const sT = tasks.filter(t => (t.season || '2026-2027') === seasonKey);
         const sP = purchases.filter(p => (p.season || '2026-2027') === seasonKey);
+        const sSub = subsidies.filter(sb => (sb.season || '2026-2027') === seasonKey);
         const sOlives = sM.reduce((acc, m) => acc + (parseFloat(m.olivesKg) || 0), 0);
         const sRaw = sM.reduce((acc, m) => acc + (parseFloat(m.oilKg) || 0), 0);
         const sSoldKg = sS.reduce((acc, s) => acc + (parseFloat(s.kg) || 0), 0);
         const sRev = sS.reduce((acc, s) => acc + (parseFloat(s.totalEur) || 0), 0);
+        const sSubs = sSub.reduce((acc, sb) => acc + (parseFloat(sb.amount) || 0), 0);
         const sExp = sT.reduce((acc, t) => acc + (parseFloat(t.cost) || 0), 0) + sP.reduce((acc, p) => acc + (parseFloat(p.cost) || 0), 0);
-        csv += `${seasonKey};${sOlives};${sRaw};${sOlives > 0 ? ((sRaw/sOlives)*100).toFixed(2)+'%' : '0%'};${sSoldKg};${sRev};${sExp};${sRev-sExp}\n`;
+        csv += `${seasonKey};${sOlives};${sRaw};${sOlives > 0 ? ((sRaw/sOlives)*100).toFixed(2)+'%' : '0%'};${sSoldKg};${sRev};${sSubs};${sExp};${(sRev+sSubs)-sExp}\n`;
       });
       downloadCSV(csv, `myOliveOil_All_Years.csv`);
     }
@@ -1130,7 +2012,7 @@
       fields.forEach(f => { const opt = document.createElement('option'); opt.value = f.name; opt.textContent = f.name; select.appendChild(opt); });
     }
 
-    // --- ΧΩΡΑΦΙΑ: ΠΡΟΒΟΛΗ, ΠΡΟΣΘΗΚΗ, ΕΠΕΞΕΡΓΑΣΙΑ, ΔΙΑΓΡΑΦΗ ---
+    // --- ΧΩΡΑΦΙΑ ---
     function renderFields() {
       const c = document.getElementById('fieldsList');
       const totF = fields.length, totS = fields.reduce((acc, f) => acc + (parseFloat(f.stremmata) || 0), 0), totT = fields.reduce((acc, f) => acc + (parseInt(f.trees) || 0), 0);
@@ -1138,21 +2020,22 @@
       document.getElementById('totalStremmataCount').textContent = totS.toFixed(1).replace('.', ',');
       document.getElementById('totalTreesCount').textContent = totT;
       if (fields.length === 0) {
-        c.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border"><p class="text-xs font-bold text-gray-700">Δεν υπάρχουν χωράφια</p></div>`;
+        c.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-gray-300"><p class="text-sm font-extrabold text-gray-800">Δεν υπάρχουν χωράφια</p></div>`;
         return;
       }
       c.innerHTML = fields.map((f, i) => `
-        <div class="bg-white p-3 rounded-2xl shadow-xs border border-gray-200 flex justify-between items-center text-xs">
+        <div class="bg-white p-3.5 rounded-2xl shadow-xs border border-gray-300 flex justify-between items-center text-sm">
           <div>
-            <div class="font-bold text-gray-900 text-sm flex items-center gap-1.5">
+            <div class="font-extrabold text-gray-950 flex items-center gap-1.5 flex-wrap">
               <span>${f.name}</span>
-              <span class="text-[9px] px-1.5 py-0.5 rounded-md font-bold ${f.isIrrigated ? 'bg-blue-50 text-blue-800 border border-blue-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">${f.isIrrigated ? '💧 Αρδευόμενο' : '🏜️ Ξηρικό'}</span>
+              <span class="text-xs px-2 py-0.5 rounded-md font-bold ${f.isIrrigated ? 'bg-blue-50 text-blue-900 border border-blue-300' : 'bg-amber-50 text-amber-900 border border-amber-300'}">${f.isIrrigated ? '💧 Αρδευόμενο' : '🏜️ Ξηρικό'}</span>
             </div>
-            <div class="text-gray-500 font-medium mt-1">🌾 ${f.stremmata} στρέμ. • 🌳 ${f.trees} δέντρα ${f.lat ? '• 📍 GPS' : ''}</div>
+            <div class="text-xs text-gray-700 font-bold mt-1">🌾 ${f.stremmata} στρέμ. • 🌳 ${f.trees} δέντρα ${f.lat ? '• 📍 GPS' : ''}</div>
+            ${photoBadgeHTML(f.photoId, 'Χωράφι: ' + f.name)}
           </div>
           <div class="flex items-center gap-1">
-            <button onclick="editField(${i})" class="text-gray-400 hover:text-green-700 p-1"><span class="material-symbols-outlined text-base">edit</span></button>
-            <button onclick="deleteField(${i})" class="text-gray-300 hover:text-red-600 p-1"><span class="material-symbols-outlined text-base">delete</span></button>
+            <button onclick="editField(${i})" class="text-gray-600 hover:text-green-800 p-1"><span class="material-symbols-outlined text-lg">edit</span></button>
+            <button onclick="deleteField(${i})" class="text-gray-400 hover:text-red-700 p-1"><span class="material-symbols-outlined text-lg">delete</span></button>
           </div>
         </div>
       `).join('');
@@ -1167,6 +2050,7 @@
       document.getElementById('inputFieldLat').value = '';
       document.getElementById('inputFieldLng').value = '';
       setIrrigation(true);
+      setupModalPhotoUI('field', null);
       document.getElementById('addFieldModal').classList.remove('hidden');
       setTimeout(() => {
         if (typeof L !== 'undefined') {
@@ -1185,6 +2069,7 @@
       document.getElementById('inputFieldLat').value = f.lat || '';
       document.getElementById('inputFieldLng').value = f.lng || '';
       setIrrigation(f.isIrrigated !== false);
+      setupModalPhotoUI('field', f.photoId);
       document.getElementById('addFieldModal').classList.remove('hidden');
       setTimeout(() => {
         if (typeof L !== 'undefined') {
@@ -1198,14 +2083,16 @@
     document.getElementById('cancelAddFieldBtn').addEventListener('click', () => document.getElementById('addFieldModal').classList.add('hidden'));
     document.getElementById('cancelAddFieldIcon').addEventListener('click', () => document.getElementById('addFieldModal').classList.add('hidden'));
     
-    document.getElementById('saveFieldBtn').addEventListener('click', () => {
+    document.getElementById('saveFieldBtn').addEventListener('click', async () => {
       const name = document.getElementById('inputFieldName').value.trim();
       const stremmata = parseFloat(document.getElementById('inputFieldStremmata').value) || 0;
       const trees = parseInt(document.getElementById('inputFieldTrees').value) || 0;
       const lat = parseFloat(document.getElementById('inputFieldLat').value) || 38.0;
       const lng = parseFloat(document.getElementById('inputFieldLng').value) || 23.7;
       if (!name) { alert('Εισάγετε όνομα χωραφιού.'); return; }
-      const data = { name, stremmata, trees, isIrrigated: currentIrrigationChoice, lat, lng };
+      const oldPhotoId = editingFieldIndex === -1 ? null : fields[editingFieldIndex].photoId;
+      const photoId = await commitPendingPhoto(oldPhotoId);
+      const data = { name, stremmata, trees, isIrrigated: currentIrrigationChoice, lat, lng, photoId };
       if (editingFieldIndex === -1) fields.push(data);
       else fields[editingFieldIndex] = data;
       saveFields();
@@ -1215,6 +2102,7 @@
 
     function deleteField(i) {
       if (confirm('Διαγραφή χωραφιού;')) {
+        if (fields[i].photoId) dbDeletePhoto(fields[i].photoId);
         fields.splice(i, 1);
         saveFields();
         if (mainMap) updateMainMapMarkers();
@@ -1225,7 +2113,12 @@
       if (currentMainTab === 'fields') openAddFieldModal();
       else if (currentMainTab === 'tasks') openAddTaskModal();
       else if (currentMainTab === 'expenses') openAddPurchaseModal();
-      else if (currentMainTab === 'oil') { if (currentOilSubTab === 'milling') openAddMillingModal(); else openAddSaleModal(); }
+      else if (currentMainTab === 'oil') {
+        if (currentOilSubTab === 'milling') openAddMillingModal();
+        else if (currentOilSubTab === 'sales') openAddSaleModal();
+        else openAddBuyerModal(false);
+      }
+      else if (currentMainTab === 'finance') openAddSubsidyModal();
     }
 
     function formatDate(dateStr) {
@@ -1238,41 +2131,43 @@
       ['screenHome', 'screenFields', 'screenTasks', 'screenExpenses', 'screenOil', 'screenFinance'].forEach(id => document.getElementById(id).classList.add('hidden'));
       document.getElementById('fabBtn').classList.add('hidden');
       
-      // Επαναφορά χρωμάτων (παραμένουν ανάγλυφα και έγχρωμα, απλώς τονίζεται το ενεργό!)
-      document.getElementById('tabHome').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-[#2d5a27] font-bold text-[10px] shadow-sm border border-green-200 transition-all";
-      document.getElementById('tabFields').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-emerald-700 font-bold text-[10px] shadow-sm border border-emerald-200 transition-all";
-      document.getElementById('tabTasks').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-teal-800 font-bold text-[10px] shadow-sm border border-teal-200 transition-all";
-      document.getElementById('tabExpenses').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-amber-700 font-bold text-[10px] shadow-sm border border-amber-200 transition-all";
-      document.getElementById('tabOil').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-blue-700 font-bold text-[10px] shadow-sm border border-blue-200 transition-all";
-      document.getElementById('tabFinance').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-indigo-800 font-bold text-[10px] shadow-sm border border-indigo-200 transition-all";
+      document.getElementById('tabHome').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-[#2d5a27] font-extrabold text-[11px] tracking-tight shadow-sm border border-green-300 transition-all";
+      document.getElementById('tabFields').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-emerald-800 font-extrabold text-[11px] tracking-tight shadow-sm border border-emerald-300 transition-all";
+      document.getElementById('tabTasks').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-teal-800 font-extrabold text-[11px] tracking-tight shadow-sm border border-teal-300 transition-all";
+      document.getElementById('tabExpenses').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-amber-800 font-extrabold text-[11px] tracking-tight shadow-sm border border-amber-300 transition-all";
+      document.getElementById('tabOil').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-blue-800 font-extrabold text-[11px] tracking-tight shadow-sm border border-blue-300 transition-all";
+      document.getElementById('tabFinance').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-white text-indigo-800 font-extrabold text-[11px] tracking-tight shadow-sm border border-indigo-300 transition-all";
 
       if (tabName === 'home') {
         document.getElementById('screenHome').classList.remove('hidden');
-        document.getElementById('tabHome').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-green-100 text-[#2d5a27] font-black text-[10px] shadow-md border-2 border-[#2d5a27] transition-all";
+        document.getElementById('tabHome').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-green-100 text-[#2d5a27] font-black text-[11px] tracking-tight shadow-md border-2 border-[#2d5a27] transition-all";
       } else if (tabName === 'fields') {
         document.getElementById('screenFields').classList.remove('hidden');
-        document.getElementById('tabFields').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-emerald-100 text-emerald-900 font-black text-[10px] shadow-md border-2 border-emerald-700 transition-all";
+        document.getElementById('tabFields').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-emerald-100 text-emerald-950 font-black text-[11px] tracking-tight shadow-md border-2 border-emerald-700 transition-all";
         document.getElementById('fabBtn').classList.remove('hidden');
         renderFields();
       } else if (tabName === 'tasks') {
         document.getElementById('screenTasks').classList.remove('hidden');
-        document.getElementById('tabTasks').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-teal-100 text-teal-900 font-black text-[10px] shadow-md border-2 border-teal-800 transition-all";
+        document.getElementById('tabTasks').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-teal-100 text-teal-950 font-black text-[11px] tracking-tight shadow-md border-2 border-teal-800 transition-all";
         document.getElementById('fabBtn').classList.remove('hidden');
         renderTasks();
       } else if (tabName === 'expenses') {
         document.getElementById('screenExpenses').classList.remove('hidden');
-        document.getElementById('tabExpenses').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-amber-100 text-amber-900 font-black text-[10px] shadow-md border-2 border-amber-700 transition-all";
+        document.getElementById('tabExpenses').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-amber-100 text-amber-950 font-black text-[11px] tracking-tight shadow-md border-2 border-amber-700 transition-all";
         document.getElementById('fabBtn').classList.remove('hidden');
         renderPurchases();
       } else if (tabName === 'oil') {
         document.getElementById('screenOil').classList.remove('hidden');
-        document.getElementById('tabOil').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-blue-100 text-blue-900 font-black text-[10px] shadow-md border-2 border-blue-700 transition-all";
+        document.getElementById('tabOil').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-blue-100 text-blue-950 font-black text-[11px] tracking-tight shadow-md border-2 border-blue-700 transition-all";
         document.getElementById('fabBtn').classList.remove('hidden');
         renderMilling();
         renderSales();
+        renderBuyers();
       } else if (tabName === 'finance') {
         document.getElementById('screenFinance').classList.remove('hidden');
-        document.getElementById('tabFinance').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-indigo-100 text-indigo-900 font-black text-[10px] shadow-md border-2 border-indigo-800 transition-all";
+        document.getElementById('tabFinance').className = "tab-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl bg-indigo-100 text-indigo-950 font-black text-[11px] tracking-tight shadow-md border-2 border-indigo-800 transition-all";
+        document.getElementById('fabBtn').classList.remove('hidden');
+        renderSubsidies();
         renderSeasonsTable();
       }
     }
@@ -1289,11 +2184,11 @@
       const st = document.getElementById('pushStatusText'), btn = document.getElementById('enablePushBtn');
       if (!st || !btn) return;
       if (!("Notification" in window)) { st.textContent = "Μη υποστηριζόμενο"; btn.disabled = true; return; }
-      if (Notification.permission === "granted") { st.textContent = "Ενεργό ✅"; st.className = "text-green-700 font-bold"; btn.textContent = "Ενεργοποιημένο"; btn.disabled = true; btn.className = "flex-1 bg-gray-200 text-gray-500 py-1.5 rounded-xl font-bold cursor-not-allowed"; }
-      else if (Notification.permission === "denied") { st.textContent = "Αποκλεισμένο ❌"; st.className = "text-red-600 font-bold"; }
+      if (Notification.permission === "granted") { st.textContent = "Ενεργό ✅"; st.className = "text-green-800 font-extrabold"; btn.textContent = "Ενεργοποιημένο"; btn.disabled = true; btn.className = "flex-1 bg-gray-200 text-gray-600 py-2 rounded-xl font-bold cursor-not-allowed"; }
+      else if (Notification.permission === "denied") { st.textContent = "Αποκλεισμένο ❌"; st.className = "text-red-700 font-extrabold"; }
     }
     async function requestPushPermission() { if (!("Notification" in window)) return; if (await Notification.requestPermission() === "granted") updatePushStatusUI(); }
-    function sendPush(t, m) { if ("Notification" in window && Notification.permission === "granted") new Notification(t, { body: m, icon: "https://cdn-icons-png.flaticon.com/512/2965/2965567.png" }); }
+    function sendPush(t, m) { if ("Notification" in window && Notification.permission === "granted") new Notification(t, { body: m, icon: "https://cdn-icons-png.flaticon.com/512/532/532341.png" }); }
     function testPushNotification() { if (!("Notification" in window) || Notification.permission !== "granted") { requestPushPermission(); return; } sendPush("⚠️ myOliveOil", "Δοκιμαστική ειδοποίηση αγρού!"); }
 
     let mainMap = null, mainMapMarkers = [], pickerMap = null, pickerMarker = null;
@@ -1318,7 +2213,7 @@
       const group = [];
       fields.forEach((f, idx) => {
         if (f.lat && f.lng) {
-          const m = L.marker([f.lat, f.lng]).addTo(mainMap).bindPopup(`<div class="text-xs font-semibold"><b class="text-sm">${f.name}</b><br>${f.isIrrigated ? '💧 Αρδευόμενο' : '🏜️ Ξηρικό'}<br>🌾 ${f.stremmata} στρέμ. | 🌳 ${f.trees} δέντρα<div class="mt-1 pt-1 border-t"><button onclick="editField(${idx})" class="text-green-800 font-bold">✏️ Επεξεργασία</button></div></div>`);
+          const m = L.marker([f.lat, f.lng]).addTo(mainMap).bindPopup(`<div class="text-xs font-bold"><b class="text-sm">${f.name}</b><br>${f.isIrrigated ? '💧 Αρδευόμενο' : '🏜️ Ξηρικό'}<br>🌾 ${f.stremmata} στρέμ. | 🌳 ${f.trees} δέντρα<div class="mt-1 pt-1 border-t"><button onclick="editField(${idx})" class="text-green-900 font-extrabold">✏️ Επεξεργασία</button></div></div>`);
           mainMapMarkers.push(m); group.push([f.lat, f.lng]);
         }
       });
@@ -1345,14 +2240,14 @@
     function toggleFieldView(view) {
       const lC = document.getElementById('fieldsListContainer'), mC = document.getElementById('fieldsMapContainer');
       const lB = document.getElementById('viewListBtn'), mB = document.getElementById('viewMapBtn');
-      if (view === 'list') { lC.classList.remove('hidden'); mC.classList.add('hidden'); lB.className = "flex-1 py-1.5 rounded-lg bg-white text-gray-900 shadow-sm transition"; mB.className = "flex-1 py-1.5 rounded-lg text-gray-600 transition"; }
-      else { lC.classList.add('hidden'); mC.classList.remove('hidden'); mB.className = "flex-1 py-1.5 rounded-lg bg-white text-gray-900 shadow-sm transition"; lB.className = "flex-1 py-1.5 rounded-lg text-gray-600 transition"; setTimeout(() => { updateMainMapMarkers(); if(mainMap) mainMap.invalidateSize(); }, 100); }
+      if (view === 'list') { lC.classList.remove('hidden'); mC.classList.add('hidden'); lB.className = "flex-1 py-2 rounded-lg bg-white text-gray-950 shadow-sm transition"; mB.className = "flex-1 py-2 rounded-lg text-gray-700 transition"; }
+      else { lC.classList.add('hidden'); mC.classList.remove('hidden'); mB.className = "flex-1 py-2 rounded-lg bg-white text-gray-950 shadow-sm transition"; lB.className = "flex-1 py-2 rounded-lg text-gray-700 transition"; setTimeout(() => { updateMainMapMarkers(); if(mainMap) mainMap.invalidateSize(); }, 100); }
     }
     function setIrrigation(isIrr) {
       currentIrrigationChoice = isIrr;
       const bI = document.getElementById('btnIrrigated'), bD = document.getElementById('btnDry');
-      if (isIrr) { bI.className = "py-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-900 font-bold flex items-center justify-center gap-1 transition"; bD.className = "py-2 rounded-xl border border-gray-300 text-gray-700 font-semibold flex items-center justify-center gap-1 transition"; }
-      else { bD.className = "py-2 rounded-xl border-2 border-amber-600 bg-amber-50 text-amber-900 font-bold flex items-center justify-center gap-1 transition"; bI.className = "py-2 rounded-xl border border-gray-300 text-gray-700 font-semibold flex items-center justify-center gap-1 transition"; }
+      if (isIrr) { bI.className = "py-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-950 font-extrabold text-xs flex items-center justify-center gap-1 transition"; bD.className = "py-2 rounded-xl border border-gray-300 text-gray-800 font-bold text-xs flex items-center justify-center gap-1 transition"; }
+      else { bD.className = "py-2 rounded-xl border-2 border-amber-600 bg-amber-50 text-amber-950 font-extrabold text-xs flex items-center justify-center gap-1 transition"; bI.className = "py-2 rounded-xl border border-gray-300 text-gray-800 font-bold text-xs flex items-center justify-center gap-1 transition"; }
     }
 
     // --- ΚΑΙΡΟΣ (OPEN-METEO) ---
@@ -1366,7 +2261,7 @@
         let html = '';
         for (let i = 0; i < 7; i++) {
           const d = new Date(daily.time[i]), dN = i === 0 ? 'Σήμερα' : dGr[d.getDay()];
-          html += `<div onclick="openWeatherDetailModal(${i})" class="flex-shrink-0 min-w-[52px] text-center hover:bg-gray-100 p-1 rounded-xl transition cursor-pointer border border-transparent"><div class="font-bold text-[10px] text-gray-700">${dN}</div><div class="text-lg my-0.5">${getWeatherEmoji(daily.weathercode[i])}</div><div class="font-black text-gray-900 text-xs">${Math.round(daily.temperature_2m_max[i])}°</div><div class="text-gray-500 text-[10px] font-semibold">${Math.round(daily.temperature_2m_min[i])}°</div><div class="text-[9px] text-blue-700 font-bold mt-0.5">${(daily.precipitation_sum[i]||0).toFixed(1).replace('.',',')}χιλ.</div></div>`;
+          html += `<div onclick="openWeatherDetailModal(${i})" class="flex-shrink-0 min-w-[56px] text-center hover:bg-gray-200/70 p-1.5 rounded-xl transition cursor-pointer border border-transparent"><div class="font-extrabold text-xs text-gray-900">${dN}</div><div class="text-xl my-0.5">${getWeatherEmoji(daily.weathercode[i])}</div><div class="font-black text-gray-950 text-sm">${Math.round(daily.temperature_2m_max[i])}°</div><div class="text-gray-700 text-xs font-bold">${Math.round(daily.temperature_2m_min[i])}°</div><div class="text-[11px] text-blue-800 font-extrabold mt-0.5">${(daily.precipitation_sum[i]||0).toFixed(1).replace('.',',')}χιλ.</div></div>`;
         }
         row.innerHTML = html; enableDragScroll('weatherForecastRow');
         const tMin = daily.temperature_2m_min[0], tRain = daily.precipitation_sum[0], tWind = daily.windspeed_10m_max[0];
@@ -1375,7 +2270,7 @@
         else if (tRain >= 5) { adv = `<strong>🌧️ Αναμένεται Βροχή (${tRain}mm):</strong> Αποφύγετε ψεκασμούς.`; ico = "🌧️"; document.getElementById('alertBadge').classList.remove('hidden'); }
         else if (tWind >= 35) { adv = `<strong>💨 Θυελλώδεις Άνεμοι (${tWind} km/h):</strong> Δυσκολία στο ράβδισμα.`; ico = "💨"; document.getElementById('alertBadge').classList.remove('hidden'); }
         advText.innerHTML = adv; advIcon.textContent = ico;
-      } catch (e) { load.textContent = ' (Offline)'; row.innerHTML = `<div class="text-xs text-gray-500 w-full py-2 text-center">Χωρίς σύνδεση internet.</div>`; }
+      } catch (e) { load.textContent = ' (Offline)'; row.innerHTML = `<div class="text-sm font-bold text-gray-700 w-full py-2 text-center">Χωρίς σύνδεση internet.</div>`; }
     }
 
     function openWeatherDetailModal(dIdx) {
@@ -1397,15 +2292,15 @@
 
       const safe = document.getElementById('detailAgroSafety'); let sH = '';
       const w = Math.round(daily.windspeed_10m_max[dIdx]||0), r = daily.precipitation_sum[dIdx]||0;
-      if (r > 2) sH += '<div class="text-red-700 bg-red-50 p-2 rounded-lg border border-red-200">❌ Ακατάλληλη μέρα για ψεκασμό (βροχή).</div>';
-      else if (w > 25) sH += '<div class="text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200">⚠️ Μέτριες συνθήκες (Άνεμος > 25km/h).</div>';
-      else sH += '<div class="text-green-800 bg-green-50 p-2 rounded-lg border border-green-200">✅ Ιδανικές συνθήκες για εργασίες.</div>';
+      if (r > 2) sH += '<div class="text-red-800 bg-red-50 p-2 rounded-lg border border-red-300">❌ Ακατάλληλη μέρα για ψεκασμό (βροχή).</div>';
+      else if (w > 25) sH += '<div class="text-amber-900 bg-amber-50 p-2 rounded-lg border border-amber-300">⚠️ Μέτριες συνθήκες (Άνεμος > 25km/h).</div>';
+      else sH += '<div class="text-green-900 bg-green-50 p-2 rounded-lg border border-green-300">✅ Ιδανικές συνθήκες για εργασίες.</div>';
       safe.innerHTML = sH;
 
       const hRow = document.getElementById('detailHourlyRow'); let hHtml = '';
       hIdxs.forEach(h => {
         const dt = new Date(hourly.time[h]);
-        hHtml += `<div class="flex-shrink-0 bg-white border border-gray-200 p-2 rounded-xl text-center min-w-[56px] shadow-xs"><div class="text-[9px] font-bold text-gray-500">${String(dt.getHours()).padStart(2,'0')}:00</div><div class="text-base my-0.5">${getWeatherEmoji(hourly.weathercode[h])}</div><div class="font-black text-xs text-gray-900">${Math.round(hourly.temperature_2m[h])}°</div><div class="text-[9px] text-blue-700 font-bold mt-0.5">💧${hourly.precipitation_probability?.[h]||0}%</div></div>`;
+        hHtml += `<div class="flex-shrink-0 bg-white border border-gray-300 p-2 rounded-xl text-center min-w-[60px] shadow-xs"><div class="text-[11px] font-extrabold text-gray-800">${String(dt.getHours()).padStart(2,'0')}:00</div><div class="text-lg my-0.5">${getWeatherEmoji(hourly.weathercode[h])}</div><div class="font-black text-sm text-gray-950">${Math.round(hourly.temperature_2m[h])}°</div><div class="text-[11px] text-blue-800 font-extrabold mt-0.5">💧${hourly.precipitation_probability?.[h]||0}%</div></div>`;
       });
       hRow.innerHTML = hHtml; document.getElementById('weatherDetailModal').classList.remove('hidden');
       setTimeout(() => enableDragScroll('detailHourlyRow'), 100);
@@ -1441,7 +2336,7 @@
     document.getElementById('openAlertsBtn').addEventListener('click', () => {
       document.getElementById('alertsModal').classList.remove('hidden'); document.getElementById('alertBadge').classList.add('hidden');
       updatePushStatusUI();
-      document.getElementById('alertsListContent').innerHTML = fields.map(f => `<div class="p-2.5 bg-gray-50 rounded-xl border border-gray-200"><div class="font-bold text-gray-900 text-xs">📍 ${f.name}</div><div class="text-gray-600 text-[11px] mt-0.5">Παρακολούθηση καιρού ενεργή.</div></div>`).join('');
+      document.getElementById('alertsListContent').innerHTML = fields.map(f => `<div class="p-2.5 bg-gray-50 rounded-xl border border-gray-300"><div class="font-extrabold text-gray-950 text-sm">📍 ${f.name}</div><div class="text-gray-800 text-xs font-semibold mt-0.5">Παρακολούθηση καιρού ενεργή.</div></div>`).join('');
     });
     document.getElementById('closeAlertsBtn').addEventListener('click', () => document.getElementById('alertsModal').classList.add('hidden'));
 
@@ -1461,12 +2356,15 @@
     ['calcKg', 'calcPrice'].forEach(id => document.getElementById(id).addEventListener('input', calcOil));
 
     // --- ΕΚΚΙΝΗΣΗ ---
+    openPhotosDB().catch(() => {});
     updateSeasonUI();
     renderFields();
     renderTasks();
     renderPurchases();
     renderMilling();
     renderSales();
+    renderBuyers();
+    renderSubsidies();
     updateProductionAndTank();
     updateFinancialSummary();
     renderSeasonsTable();
