@@ -1,6 +1,6 @@
 {
-  "name": "myOliveOil",
-  "short_name": "myOliveOil",
+  "name": "Ελαιώνας Σαρχώση",
+  "short_name": "Ελαιώνας Σαρχώση",
   "start_url": "/myoliveoil/index.html",
   "scope": "/myoliveoil/",
   "display": "standalone",
